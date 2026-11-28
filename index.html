@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="da" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glostrup trafik</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --red: #d6402b; --green: #3b6d11; --violet: #534ab7; --grey: #9b9b9b; --pico-font-size: 87.5%; --pico-spacing: 0.75rem; --pico-typography-spacing-vertical: 0.6rem; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; grid-template-columns: 1fr 360px; height: 100vh; margin: 0; background: #fff; }
+  #mapwrap { position: relative; border-right: 1px solid var(--pico-muted-border-color); }
+  #map { position: absolute; inset: 0; }
+  #detail { position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(460px, calc(100% - 24px)); overflow: auto; background: var(--pico-card-background-color); box-shadow: var(--pico-card-box-shadow); border-radius: var(--pico-border-radius); padding: 18px 20px; z-index: 2; }
+  #detail h1 { margin-right: 60px; }
+  #detail h2 { margin-top: 16px; }
+  .close { position: absolute; top: 12px; right: 12px; width: auto; padding: 4px 10px; font-size: 0.8rem; margin: 0; }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+  .chip.mangler { background: #fcebeb; color: #791f1f; } .chip.ukendt { background: #f1efe8; color: #444441; } .chip.opfylder, .chip.ok { background: #eaf3de; color: #27500a; } .chip.besluttet { background: #eeedfe; color: #3c3489; }
+  .chip.osm { background: #f1efe8; color: #444441; border: 1px dashed #888780; } .chip.loest { background: #fff; color: #27500a; border: 1px solid #3b6d11; }
+  .checks { margin: 0; font-size: 0.85rem; } .checks td { padding: 8px 4px; vertical-align: top; } .checks td:first-child { width: 84px; }
+  .mini { color: var(--pico-muted-color); font-size: 0.8rem; } .src { font-style: italic; } .fix { margin-top: 4px; font-size: 0.8rem; color: #791f1f; }
+  .watchnote { margin-top: 4px; font-size: 0.8rem; color: #27500a; }
+  .imp { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; } .imp li { padding: 2px 0; margin: 0; }
+  .decisions { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; } .decisions li { padding: 6px 0; border-top: 1px solid var(--pico-muted-border-color); }
+  aside { display: flex; flex-direction: column; overflow: auto; }
+  section { padding: 14px 16px; border-bottom: 1px solid var(--pico-muted-border-color); margin: 0; }
+  h1 { font-size: 1.25rem; margin: 0 0 0.2rem; }
+  h2 { font-size: 0.8rem; margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pico-muted-color); }
+  .sub { color: var(--pico-muted-color); margin: 0; font-size: 0.85rem; }
+  select { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .filters label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.85rem; cursor: pointer; }
+  .filters input { margin: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .bar { width: 18px; height: 5px; display: inline-block; border-radius: 2px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .rows li { list-style: none; display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; padding: 6px; margin: 0 -6px; cursor: pointer; border-radius: var(--pico-border-radius); font-size: 0.9rem; }
+  .rows li:hover { background: var(--pico-secondary-background); }
+  .kind { color: var(--pico-muted-color); font-size: 0.75rem; text-align: right; }
+  .big { font-size: 1.8rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+  #changes:empty { display: none; }
+  .tb { margin-top: auto; border-bottom: none; }
+  .tb table { margin: 0; font-size: 0.8rem; }
+  .tb td { padding: 4px 6px; vertical-align: top; }
+  .tb td:first-child { width: 70px; color: var(--pico-muted-color); }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+  .maplibregl-ctrl button { width: 29px; height: 29px; padding: 0; margin: 0; border-radius: 0; background-color: #fff; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 65vh auto; height: auto; } #mapwrap { height: 65vh; border-right: none; border-bottom: 1px solid var(--pico-muted-border-color); } }
+</style>
+</head>
+<body>
+<div id="mapwrap"><div id="map"></div><div id="detail" hidden></div></div>
+<aside>
+  <section>
+    <h1>Glostrup trafik</h1>
+    <p class="sub">Problemer, fremskridt, ambitioner og beslutninger for veje og kryds i Glostrup.</p>
+  </section>
+  <section>
+    <label for="mode" class="sub" style="margin-bottom:4px">Visning</label>
+    <select id="mode">
+      <option value="vejregler">Vejregler: problemer pr. vej og kryds</option>
+      <option value="hastighedsplan-2024">Ambition: 40 km/t på boligveje</option>
+    </select>
+  </section>
+
+  <div id="panel-vejregler">
+    <section id="changes"></section>
+    <section>
+      <h2>Vis</h2>
+      <div class="filters">
+        <label><input type="checkbox" checked data-status="mangler"><span class="dot" style="background:var(--red)"></span>Afviger fra vejregler</label>
+        <label><input type="checkbox" checked data-status="ukendt"><span class="dot" style="background:var(--grey)"></span>Ukendt</label>
+        <label><input type="checkbox" checked data-status="ok"><span class="dot" style="background:var(--green)"></span>Opfylder</label>
+        <label><input type="checkbox" id="only-decided"><span class="dot" style="background:#fff;box-shadow:0 0 0 2px var(--violet)"></span>Kun med beslutning</label>
+      </div>
+    </section>
+    <section>
+      <h2>Ejby</h2>
+      <p class="sub num" id="totals" style="margin-bottom:8px"></p>
+      <ol id="list" class="rows"></ol>
+    </section>
+  </div>
+
+  <div id="panel-ambition" hidden>
+    <section>
+      <h2 id="amb-title"></h2>
+      <div class="big" id="amb-pct"></div>
+      <p class="sub num" id="amb-km"></p>
+      <p class="sub" id="amb-target" style="margin-top:6px"></p>
+    </section>
+    <section>
+      <h2>Udvikling</h2>
+      <svg id="amb-chart" viewBox="0 0 320 150" width="100%" role="img" aria-label="Km boligvej med 40 km/t over tid"></svg>
+      <p class="mini" id="amb-measure"></p>
+    </section>
+    <section>
+      <h2>Flest afvigelser</h2>
+      <ol id="amb-missing" class="rows"></ol>
+    </section>
+    <section>
+      <div class="filters">
+        <span class="filters"><span class="bar" style="background:var(--green)"></span>40 km/t eller lavere</span>
+        <span class="filters"><span class="bar" style="background:var(--violet)"></span>Besluttet</span>
+        <span class="filters"><span class="bar" style="background:var(--red)"></span>Over 40 km/t</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="tb">
+    <table>
+      <tr><td>Af</td><td>Tobias Due Munk, medlem af skolebestyrelsen for Nordvang- og Ejbyskolen</td></tr>
+      <tr><td>Status</td><td>Privat sammenstilling af offentlige data; ikke en myndighedsvurdering</td></tr>
+      <tr><td>Grundlag</td><td>OpenStreetMap, Vejdirektoratets vejregler, Åben Dagsorden</td></tr>
+      <tr><td>Status</td><td>Kun Ejby er gennemgået; resten af kommunen er skraveret. OpenStreetMap antages at være korrekt, og siden tjekker selv om OSM er ændret siden gennemgangen.</td></tr>
+    </table>
+  </section>
+</aside>
+<script>
+const INK = "#1f1f1f", GREY = "#9b9b9b", BUILDING = "#b8b8b8";
+const COLORS = { mangler: "#d6402b", ukendt: "#9b9b9b", besluttet: "#534ab7", ok: "#3b6d11" };
+const LABEL = { mangler: "Afviger", ukendt: "Ukendt", opfylder: "Opfylder", besluttet: "Besluttet", ok: "Opfylder" };
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmtDate = (d) => d && d.length === 10 ? `${d.slice(8)}-${d.slice(5, 7)}-${d.slice(0, 4)}` : d;
+
+const w = (pairs) => ["interpolate", ["exponential", 2], ["zoom"], ...pairs.flat()];
+const metres = (m, extraPx = 0) => w([[12, m * 0.08 + extraPx], [16, m * 1.25 + extraPx], [20, m * 20 + extraPx]]);
+const roadClasses = [["motorway", 14], ["trunk", 12], ["primary", 11], ["secondary", 9], ["tertiary", 8], ["minor", 6.5], ["service", 3.5]];
+const LOCAL = typeof LOCAL_BASEMAP === "string";
+const roadFilter = (cls) => LOCAL ? ["==", ["get", "kind"], cls] : ["all", ["==", ["get", "class"], cls], ["!=", ["get", "brunnel"], "tunnel"]];
+const base = (layer) => LOCAL ? { ...layer, source: "base", "source-layer": undefined } : layer;
+const style = LOCAL ? {
+  version: 8,
+  sources: { base: { type: "geojson", data: LOCAL_BASEMAP, attribution: "© OpenStreetMap-bidragydere" } },
+  layers: [
+    { id: "bg", type: "background", paint: { "background-color": "#fff" } },
+    { id: "water", type: "fill", source: "base", filter: ["==", ["get", "kind"], "water"], paint: { "fill-color": "#eef1f3", "fill-outline-color": GREY } },
+    { id: "rail", type: "line", source: "base", filter: ["==", ["get", "kind"], "rail"], paint: { "line-color": INK, "line-width": 1, "line-dasharray": [4, 4] } },
+    { id: "path-casing", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": metres(2.2, 1) } },
+    { id: "path", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": metres(2.2) } },
+    ...roadClasses.map(([cls, m]) => ({ id: `road-casing-${cls}`, type: "line", source: "base", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": INK, "line-width": metres(m, 1.2) } })),
+    ...roadClasses.map(([cls, m]) => ({ id: `road-${cls}`, type: "line", source: "base", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": metres(m) } })),
+    { id: "building", type: "fill", source: "base", filter: ["==", ["get", "kind"], "building"], paint: { "fill-color": "#efefef", "fill-outline-color": BUILDING } },
+  ],
+} : {
+  version: 8,
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet", attribution: "© OpenStreetMap-bidragydere · OpenFreeMap" } },
+  layers: [
+    { id: "bg", type: "background", paint: { "background-color": "#fff" } },
+    { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": "#eef1f3", "fill-outline-color": GREY } },
+    { id: "rail", type: "line", source: "omt", "source-layer": "transportation", filter: ["==", ["get", "class"], "rail"], paint: { "line-color": INK, "line-width": 1, "line-dasharray": [4, 4] } },
+    { id: "path-casing", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": metres(2.2, 1) } },
+    { id: "path", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": metres(2.2) } },
+    ...roadClasses.map(([cls, m]) => ({ id: `road-casing-${cls}`, type: "line", source: "omt", "source-layer": "transportation", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": INK, "line-width": metres(m, 1.2) } })),
+    ...roadClasses.map(([cls, m]) => ({ id: `road-${cls}`, type: "line", source: "omt", "source-layer": "transportation", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": metres(m) } })),
+    { id: "building", type: "fill", source: "omt", "source-layer": "building", minzoom: 14, paint: { "fill-color": "#efefef", "fill-outline-color": BUILDING } },
+    { id: "road-label", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15, layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": ["Noto Sans Italic"], "text-size": 12 }, paint: { "text-color": "#6b6b6b", "text-halo-color": "#fff", "text-halo-width": 2 } },
+    { id: "place-label", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 15, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } },
+  ],
+};
+const map = new maplibregl.Map({ container: "map", style, center: [12.407, 55.6955], zoom: 14.5, maxBounds: LOCAL ? [[12.385, 55.688], [12.43, 55.708]] : [[12.30, 55.63], [12.50, 55.74]] });
+const onLayer = (id, fn) => map.getLayer(id) && fn(id);
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+const mapReady = new Promise((resolve) => {
+  const poll = setInterval(() => map.style?._loaded && (clearInterval(poll), resolve()), 100);
+});
+
+const load = (path) => fetch(path).then((r) => r.json());
+Promise.all([load("data/ejby/reviews.json"), load("data/politik.json"), load("data/ejby/omraade.geojson"), load("data/ambitioner/hastighedsplan-2024.json"), mapReady])
+  .then(([reviews, politik, areas, speedPlan]) => start(reviews, politik, areas, speedPlan));
+
+function decisionsFor(review, politik) {
+  const roads = review.name.split(" / ");
+  return politik.decisions
+    .filter((d) => (d.places || []).some((p) => roads.includes(p.road) && (review.kind === "strækning" ? !p.junction_with : roads.includes(p.junction_with))))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+const isPending = (d) => ["vedtaget", "planlagt"].includes(d.status) && (d.amount_dkk || d.kind === "bevilling" || d.status === "planlagt");
+
+function start(reviews, politik, areas, speedPlan) {
+  const decided = Object.fromEntries(reviews.map((r) => [r.id, decisionsFor(r, politik)]));
+  const statusOf = (r) => (r.counts.mangler > 0 ? "mangler" : r.counts.opfylder >= r.counts.ukendt ? "ok" : "ukendt");
+  const hasDecision = (r) => decided[r.id].some(isPending);
+  const byId = Object.fromEntries(reviews.map((r) => [r.id, r]));
+  const features = reviews.filter((r) => r.location).map((r) => ({
+    type: "Feature", geometry: { type: "Point", coordinates: [r.location[1], r.location[0]] },
+    properties: { id: r.id, name: r.name, kind: r.kind, status: statusOf(r), decided: hasDecision(r), mangler: r.counts.mangler, flag: "" },
+  }));
+  const pins = { type: "FeatureCollection", features };
+
+  const world = [[12.0, 55.4], [12.8, 55.4], [12.8, 55.95], [12.0, 55.95], [12.0, 55.4]];
+  const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");
+  g.strokeStyle = "rgba(31,31,31,0.18)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 16); g.lineTo(16, 0); g.stroke();
+  map.addImage("fog-hatch", { width: 16, height: 16, data: g.getImageData(0, 0, 16, 16).data });
+  map.addSource("fog", { type: "geojson", data: { type: "Feature", geometry: { type: "Polygon", coordinates: [world, ...areas.features.map((f) => f.geometry.coordinates[0])] } } });
+  map.addSource("reviewed", { type: "geojson", data: areas });
+  map.addSource("pins", { type: "geojson", data: pins });
+  map.addSource("speed", { type: "geojson", data: { type: "FeatureCollection", features: speedPlan.roads.map((r) => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.geometry }, properties: { name: r.name, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler" } })) } });
+  map.addLayer({ id: "speed", type: "line", source: "speed", layout: { visibility: "none", "line-cap": "round" }, paint: { "line-color": ["match", ["get", "state"], "ok", COLORS.ok, "besluttet", COLORS.besluttet, COLORS.mangler], "line-width": metres(5) , "line-opacity": 0.85 } });
+  map.addLayer({ id: "fog", type: "fill", source: "fog", paint: { "fill-color": "#fff", "fill-opacity": 0.72 } });
+  map.addLayer({ id: "fog-hatch", type: "fill", source: "fog", paint: { "fill-pattern": "fog-hatch" } });
+  map.addLayer({ id: "reviewed-edge", type: "line", source: "reviewed", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [4, 3] } });
+  if (!LOCAL) map.addLayer({ id: "reviewed-label", type: "symbol", source: "reviewed", layout: { "text-field": ["concat", ["get", "name"], " · gennemgået ", ["get", "reviewed"]], "text-font": ["Noto Sans Bold"], "text-size": 12, "symbol-placement": "line", "text-offset": [0, -0.9] }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } });
+  map.addLayer({ id: "pins-flag", type: "circle", source: "pins", filter: ["!=", ["get", "flag"], ""], paint: { "circle-radius": 13, "circle-color": "#fff", "circle-stroke-color": ["match", ["get", "flag"], "loest", COLORS.ok, "#888780"], "circle-stroke-width": 2, "circle-stroke-opacity": 0.9 } });
+  map.addLayer({ id: "pins-decided", type: "circle", source: "pins", filter: ["get", "decided"], paint: { "circle-radius": ["case", ["==", ["get", "kind"], "kryds"], 11, 9], "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": COLORS.besluttet, "circle-stroke-width": 2.5 } });
+  map.addLayer({ id: "pins", type: "circle", source: "pins", paint: { "circle-radius": ["case", ["==", ["get", "kind"], "kryds"], 8, 6], "circle-color": ["match", ["get", "status"], "mangler", COLORS.mangler, "ukendt", COLORS.ukendt, "besluttet", COLORS.besluttet, COLORS.ok], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  if (!LOCAL) map.addLayer({ id: "pin-count", type: "symbol", source: "pins", filter: [">", ["get", "mangler"], 0], layout: { "text-field": ["to-string", ["get", "mangler"]], "text-font": ["Noto Sans Bold"], "text-size": 10, "text-allow-overlap": true }, paint: { "text-color": "#fff" } });
+  map.on("click", "pins", (ev) => show(byId[ev.features[0].properties.id]));
+  for (const layer of ["pins", "speed"]) {
+    map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+  }
+
+  const list = document.getElementById("list");
+  const order = { mangler: 0, ukendt: 1, ok: 2 };
+  const renderList = () => {
+    list.replaceChildren();
+    [...features].sort((a, b) => order[a.properties.status] - order[b.properties.status] || b.properties.mangler - a.properties.mangler).forEach((f) => {
+      const li = document.createElement("li");
+      li.dataset.status = f.properties.status;
+      li.dataset.decided = String(f.properties.decided);
+      const flag = f.properties.flag === "loest" ? ' <span class="chip loest">Muligvis løst</span>' : f.properties.flag === "osm" ? ' <span class="chip osm">OSM ændret</span>' : "";
+      li.innerHTML = `<span class="dot" style="background:${COLORS[f.properties.status]};${f.properties.decided ? `box-shadow:0 0 0 2px #fff,0 0 0 4px ${COLORS.besluttet}` : ""}"></span><span>${esc(f.properties.name)}${flag}</span><span class="kind">${f.properties.mangler ? f.properties.mangler + (f.properties.mangler === 1 ? " afvigelse" : " afvigelser") : esc(f.properties.kind)}</span>`;
+      li.onclick = () => show(byId[f.properties.id]);
+      list.appendChild(li);
+    });
+    applyFilter();
+  };
+  const totals = reviews.reduce((t, r) => (["opfylder", "mangler", "ukendt"].forEach((k) => (t[k] += r.counts[k])), t), { opfylder: 0, mangler: 0, ukendt: 0 });
+  document.getElementById("totals").innerHTML = `${reviews.length} veje og kryds · <b style="color:${COLORS.mangler}">${totals.mangler} afviger</b> · ${totals.opfylder} opfylder · ${totals.ukendt} ukendt`;
+  const applyFilter = () => {
+    const on = [...document.querySelectorAll("input[data-status]:checked")].map((b) => b.dataset.status);
+    const onlyDecided = document.getElementById("only-decided").checked;
+    const visible = ["all", ["in", ["get", "status"], ["literal", on]], onlyDecided ? ["get", "decided"] : true];
+    map.setFilter("pins", visible);
+    map.setFilter("pins-decided", ["all", ["get", "decided"], visible]);
+    onLayer("pin-count", (id) => map.setFilter(id, ["all", [">", ["get", "mangler"], 0], visible]));
+    map.setFilter("pins-flag", ["all", ["!=", ["get", "flag"], ""], visible]);
+    list.querySelectorAll("li").forEach((li) => (li.hidden = !on.includes(li.dataset.status) || (onlyDecided && li.dataset.decided !== "true")));
+  };
+  document.querySelectorAll("input[data-status], #only-decided").forEach((box) => box.addEventListener("change", applyFilter));
+  renderList();
+
+  const watchResults = {};
+  function show(r) {
+    map.flyTo({ center: [r.location[1], r.location[0]], zoom: 17.5 });
+    const st = statusOf(r);
+    const wr = watchResults[r.id] || { changed: [], resolved: {} };
+    const rows = r.checks.map((c, i) => `<tr><td><span class="chip ${c.status}">${LABEL[c.status] || c.status}</span></td><td><b>${esc(c.check)}</b><div class="mini">${esc(c.observed)}</div><div class="mini">Regel: ${esc(c.rule)}</div><div class="mini src">${esc(c.source)}</div>${c.fix ? `<div class="fix">${esc(c.fix)}</div>` : ""}${wr.resolved[i] ? `<div class="watchnote">Muligvis løst i OpenStreetMap: ${esc(wr.resolved[i])}</div>` : ""}</td></tr>`).join("");
+    const ds = decided[r.id];
+    document.getElementById("detail").innerHTML = `
+      <button class="close secondary outline" onclick="document.getElementById('detail').hidden = true">Luk ✕</button>
+      <h1>${esc(r.name)}</h1>
+      <p class="sub">${esc(r.kind)} · ${esc(r.class)}</p>
+      <p><span class="chip ${st}">${LABEL[st]}</span>${hasDecision(r) ? ' <span class="chip besluttet">Besluttet</span>' : ""} ${esc(r.verdict)}</p>
+      ${wr.changed.length ? `<p class="mini"><span class="chip osm">OSM ændret</span> ${wr.changed.map((x) => `<a href="https://www.openstreetmap.org/${x}/history" target="_blank" rel="noopener">${x}</a>`).join(", ")} er ændret siden gennemgangen ${esc(r.osm_baseline?.fetched)}.</p>` : ""}
+      ${(r.improvements || []).length ? `<h2>Forbedringer</h2><ol class="imp">${r.improvements.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>` : ""}
+      ${ds.length ? `<h2>Beslutninger</h2><ul class="decisions">${ds.map((d) => `<li><span class="chip ${d.status === "udskudt" || d.status === "afvist" ? "ukendt" : "besluttet"}">${esc(d.status)}</span> <span class="num">${fmtDate(d.date)}</span> · ${esc(d.body)}<br><b>${esc(d.title)}</b>${d.amount_dkk ? ` · <span class="num">${Number(d.amount_dkk).toLocaleString("da-DK")} kr.</span>` : ""}<div class="mini">${esc(d.summary)}</div>${(d.links || []).map(([l, u]) => `<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</li>`).join("")}</ul>` : ""}
+      <h2>Tjek mod vejreglerne</h2><table class="checks">${rows}</table>
+      ${(r.facts_needed || []).length ? `<h2>Ikke oplyst</h2><ul class="imp">${r.facts_needed.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+    document.getElementById("detail").hidden = false;
+    document.getElementById("detail").scrollTop = 0;
+  }
+
+  const loadStatus = () => fetch("data/osm-status.json").then((r) => (r.ok ? r.json() : { results: {} })).then((st) => st.results || {});
+  (LOCAL ? loadStatus() : checkOsm(reviews).catch(loadStatus)).then((results) => {
+    Object.assign(watchResults, results);
+    features.forEach((f) => {
+      const res = results[f.properties.id];
+      f.properties.flag = res && Object.keys(res.resolved).length ? "loest" : res && res.changed.length ? "osm" : "";
+    });
+    map.getSource("pins").setData(pins);
+    renderList();
+    const flagged = features.filter((f) => f.properties.flag);
+    const box = document.getElementById("changes");
+    if (flagged.length) {
+      box.innerHTML = `<h2>Siden gennemgangen</h2><p class="sub" style="margin-bottom:6px">OpenStreetMap er ændret ${flagged.length} steder. Kig på dem, og kør en ny gennemgang hvis det er relevant.</p><ol class="rows">${flagged.map((f) => `<li data-id="${f.properties.id}"><span class="dot" style="background:${f.properties.flag === "loest" ? COLORS.ok : "#888780"}"></span><span>${esc(f.properties.name)}</span><span class="kind">${f.properties.flag === "loest" ? "muligvis løst" : "OSM ændret"}</span></li>`).join("")}</ol>`;
+      box.querySelectorAll("li").forEach((li) => (li.onclick = () => show(byId[li.dataset.id])));
+    }
+  }).catch(() => {});
+
+  const select = document.getElementById("mode");
+  const setMode = (mode) => {
+    const amb = mode !== "vejregler";
+    document.getElementById("panel-vejregler").hidden = amb;
+    document.getElementById("panel-ambition").hidden = !amb;
+    document.getElementById("detail").hidden = true;
+    for (const id of ["pins", "pins-decided", "pin-count", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
+    map.setLayoutProperty("speed", "visibility", amb ? "visible" : "none");
+    if (amb) renderAmbition(speedPlan, politik);
+    select.value = mode;
+    history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
+  };
+  select.addEventListener("change", () => setMode(select.value));
+  setMode(location.hash.slice(1) === "hastighedsplan-2024" ? "hastighedsplan-2024" : "vejregler");
+}
+
+function renderAmbition(plan, politik) {
+  const source = politik.ambitions.find((a) => a.id === plan.source_ambition);
+  const now = plan.series[plan.series.length - 1];
+  const decidedKm = plan.roads.filter((r) => !r.ok && r.decided).reduce((s, r) => s + lineKm(r.geometry), 0);
+  document.getElementById("amb-title").textContent = plan.title;
+  document.getElementById("amb-pct").textContent = `${Math.round((100 * now.km_ok) / now.km_total)} %`;
+  document.getElementById("amb-km").textContent = `${fmtKm(now.km_ok)} af ${fmtKm(now.km_total)} km i Ejby · ${fmtKm(decidedKm)} km besluttet`;
+  document.getElementById("amb-target").innerHTML = `${esc(plan.target_text)} <a href="${esc(source?.links?.[0]?.[1])}" target="_blank" rel="noopener">${esc(source?.title || "")}</a>`;
+  document.getElementById("amb-measure").textContent = plan.measure + (plan.note ? " " + plan.note : "");
+
+  const svg = document.getElementById("amb-chart");
+  const W = 320, H = 150, L = 30, R = 10, T = 12, B = 22;
+  const total = Math.max(...plan.series.map((s) => s.km_total));
+  const years = plan.series.map((s) => new Date(s.date === "nu" ? Date.now() : s.date).getTime());
+  const x0 = Math.min(...years), x1 = Math.max(...years);
+  const x = (t) => L + ((t - x0) / (x1 - x0)) * (W - L - R);
+  const y = (km) => T + (1 - km / total) * (H - T - B);
+  const pts = plan.series.map((s, i) => `${x(years[i]).toFixed(1)},${y(s.km_ok).toFixed(1)}`);
+  const lastX = x(years[years.length - 1]);
+  svg.innerHTML = `
+    <line x1="${L}" y1="${y(total)}" x2="${W - R}" y2="${y(total)}" stroke="#5f5e5a" stroke-dasharray="3 3" stroke-width="0.8"/>
+    <text x="${L}" y="${y(total) - 3}" font-size="9" fill="#5f5e5a">Alle boligveje · ${fmtKm(total)} km</text>
+    <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#b4b2a9" stroke-width="0.8"/>
+    <path d="M${pts.join(" L")} L${lastX},${H - B} L${L},${H - B} Z" fill="#eaf3de"/>
+    <path d="M${pts.join(" L")}" fill="none" stroke="${COLORS.ok}" stroke-width="2"/>
+    <rect x="${lastX - 5}" y="${y(now.km_ok + decidedKm)}" width="10" height="${Math.max(1, y(now.km_ok) - y(now.km_ok + decidedKm))}" fill="${COLORS.besluttet}"/>
+    ${plan.series.map((s, i) => `<text x="${x(years[i])}" y="${H - 8}" font-size="9" fill="#5f5e5a" text-anchor="middle">${s.date === "nu" ? "nu" : s.date.slice(0, 4)}</text>`).join("")}
+    <text x="${L - 4}" y="${y(0) + 3}" font-size="9" fill="#5f5e5a" text-anchor="end">0</text>`;
+
+  const byName = {};
+  plan.roads.filter((r) => !r.ok && r.name).forEach((r) => { (byName[r.name] ||= { km: 0, decided: r.decided, geometry: r.geometry }).km += lineKm(r.geometry); });
+  const missing = document.getElementById("amb-missing");
+  missing.replaceChildren();
+  Object.entries(byName).sort((a, b) => b[1].km - a[1].km).slice(0, 10).forEach(([name, v]) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="dot" style="background:${v.decided ? COLORS.besluttet : COLORS.mangler}"></span><span>${esc(name)}${v.decided ? `<div class="mini">${esc(v.decided)}</div>` : ""}</span><span class="kind num">${fmtKm(v.km)} km</span>`;
+    li.onclick = () => map.flyTo({ center: v.geometry[Math.floor(v.geometry.length / 2)], zoom: 16.5 });
+    missing.appendChild(li);
+  });
+}
+const lineKm = (g) => g.slice(1).reduce((s, p, i) => s + Math.hypot((p[0] - g[i][0]) * 111.32 * Math.cos((p[1] * Math.PI) / 180), (p[1] - g[i][1]) * 111.32), 0);
+const fmtKm = (km) => km.toLocaleString("da-DK", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+
+async function checkOsm(reviews) {
+  const ids = new Set();
+  const around = [];
+  reviews.forEach((r) => {
+    Object.keys(r.osm_baseline?.elements || {}).forEach((k) => ids.add(k));
+    r.checks.forEach((c) => (c.watch || []).forEach((w) => (w.osm || []).forEach((k) => ids.add(k))));
+  });
+  const ways = [...ids].filter((k) => k.startsWith("way/")).map((k) => k.slice(4));
+  const nodes = [...ids].filter((k) => k.startsWith("node/")).map((k) => k.slice(5));
+  const lats = reviews.map((r) => r.location[0]), lons = reviews.map((r) => r.location[1]);
+  const bbox = `${Math.min(...lats) - 0.002},${Math.min(...lons) - 0.003},${Math.max(...lats) + 0.002},${Math.max(...lons) + 0.003}`;
+  const q = `[out:json][timeout:25];(way(id:${ways.join(",")});node(id:${nodes.join(",")});node["traffic_calming"](${bbox});node["highway"="crossing"](${bbox}););out meta geom;`;
+  const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: new URLSearchParams({ data: q }) }).then((r) => r.json());
+  const now = {}; const pois = [];
+  res.elements.forEach((e) => {
+    now[`${e.type}/${e.id}`] = e;
+    if (e.type === "node" && e.tags && (e.tags.traffic_calming || e.tags.highway === "crossing")) pois.push(e);
+  });
+  const dist = (a, b) => Math.hypot((a[1] - b[1]) * 62700, (a[0] - b[0]) * 111320);
+  const baselineDate = (r) => new Date((r.osm_baseline?.fetched || "2026-11-28") + "T23:59:59Z");
+  const matchesTag = (e, spec) => { const [k, v] = spec.split("="); return e.tags && (v ? e.tags[k] === v : e.tags[k] != null); };
+  const out = {};
+  reviews.forEach((r) => {
+    const changed = Object.entries(r.osm_baseline?.elements || {}).filter(([k, b]) => now[k] && now[k].version > b.v).map(([k]) => k);
+    const resolved = {};
+    r.checks.forEach((c, i) => (c.watch || []).forEach((w) => {
+      if (w.kind === "tag") {
+        const hit = (w.osm || []).map((k) => now[k]).find((e) => e && e.tags && e.version > (r.osm_baseline?.elements?.[`${e.type}/${e.id}`]?.v ?? e.version) && w.resolved_if.includes(e.tags[w.tag]));
+        if (hit) resolved[i] = `${w.tag}=${hit.tags[w.tag]} på ${hit.type}/${hit.id}`;
+      } else {
+        const fresh = pois.filter((p) => matchesTag(p, w.node_tag) && new Date(p.timestamp) > baselineDate(r) && (w.kind === "nearby" ? dist([p.lat, p.lon], w.at) <= w.radius_m : (w.osm || []).some((k) => now[k]?.nodes?.includes(p.id))));
+        if (fresh.length) resolved[i] = `ny ${w.node_tag} (node/${fresh[0].id}, ${fresh[0].timestamp.slice(0, 10)})`;
+      }
+    }));
+    if (changed.length || Object.keys(resolved).length) out[r.id] = { changed, resolved };
+  });
+  return out;
+}
+</script>
+</body>
+</html>

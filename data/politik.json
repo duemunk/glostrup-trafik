@@ -1,0 +1,1760 @@
+{
+ "ambitions": [
+  {
+   "id": "trafiksikkerhedsplan-2024",
+   "title": "Trafiksikkerhedsplan 2024",
+   "kind": "trafiksikkerhedsplan",
+   "adopted": "2024-11-20",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Revision af Vej- og Trafikplan 2014, udarbejdet med Sweco. Vision: \"Ingen skal komme til skade i trafikken.\" Fire fokusområder: ulykkesbelastede lokaliteter, skolevejstrafik, lette trafikanter og hastighed. Indeholder 10 trafiksikkerhedsprojekter, 9 cykelstiprojekter (anslået ca. 36-56 mio. kr.), en hastighedsplan og 12 trafiksaneringsområder. Ved den endelige vedtagelse blev der tilføjet cykelsti på Stationsparken og rampen til Søndre Ringvej samt 40 km/t på Smedebækvej. Kun 500.000 kr. var afsat (Hastighedsdæmpning på villaveje); øvrige tiltag kræver finansiering.",
+   "targets": [
+    {
+     "text": "Antallet af dræbte og alvorligt tilskadekomne skal halveres med udgangspunkt i årene 2017-2019.",
+     "roads": [],
+     "deadline": "2030"
+    },
+    {
+     "text": "I 2030 må der maksimalt være 5 ulykker med dræbte og alvorligt tilskadekomne.",
+     "roads": [],
+     "deadline": "2030"
+    },
+    {
+     "text": "I perioden 2024-2030 må der maksimalt være 40 uheld med dræbte eller alvorligt tilskadekomne.",
+     "roads": [],
+     "deadline": "2030"
+    },
+    {
+     "text": "Alle skoler skal have en trafikpolitik og der skal opstilles fælles mål for færdselsundervisning på alle klassetrin samt gennemføres en fælles kampagneindsats.",
+     "roads": []
+    },
+    {
+     "text": "Ejby er trafiksaneringsområde 3 i prioriteringen: 12 ulykker, 1 personskade, 2 væsentlige og 3 mindre hastighedsoverskridelser (2018-2022). Der skal udarbejdes en trafiksaneringsplan for hvert område.",
+     "roads": []
+    },
+    {
+     "text": "Ulykkesbelastet lokalitet: Ejbydalsvej / Ejby Mosevej, 5 uheld 2018-2022, \"Ombygget i 2023\".",
+     "roads": [
+      "Ejbydalsvej",
+      "Ejby Mosevej"
+     ]
+    },
+    {
+     "text": "Ulykkesbelastede lokaliteter i letbanetracéet: Nordre Ringvej / Ejby Industrivej (7 uheld); Jyllingevej / Ejby Industrivej (7 uheld, \"Ombygget i 2023\").",
+     "roads": [
+      "Nordre Ringvej",
+      "Ejby Industrivej",
+      "Jyllingevej"
+     ]
+    },
+    {
+     "text": "Prioritet 8: Hovedvejen / Herstedøstervej / Tjalfesvej - kanalisering på Tjalfesvej, højresving på Hovedvejen og genopstribning, 715 t.kr.",
+     "roads": [
+      "Hovedvejen",
+      "Herstedøstervej",
+      "Tjalfesvej"
+     ]
+    },
+    {
+     "text": "Prioritet 9: Hovedvejen / Paul Bergsøes Vej / Tavleholmsvej - hastighedsgrænse ændres fra 70 km/t til 60 km/t på Hovedvejen samt fartvisere, 305 t.kr.",
+     "roads": [
+      "Hovedvejen",
+      "Paul Bergsøes Vej",
+      "Tavleholmsvej"
+     ],
+     "speed_kmh": 60
+    },
+    {
+     "text": "Prioritet 7: Hovedvejen ved Østervej - lukning af helle på Hovedvejen, 475 t.kr.",
+     "roads": [
+      "Hovedvejen",
+      "Østervej"
+     ]
+    },
+    {
+     "text": "Prioritet 1-6 og 10: blå cykelfelter/afmærkning på Hovedvejen ved Solvej, Springholm, Sportsvej/Mjølnersvej, Banegårdsvej/Nørre Allé og Vestervej; pudebump Banegårdsvej/Sydvestvej; parkeringsforbud Nørre Allé/Højvangsvej.",
+     "roads": [
+      "Hovedvejen",
+      "Solvej",
+      "Springholm",
+      "Sportsvej",
+      "Mjølnersvej",
+      "Banegårdsvej",
+      "Nørre Allé",
+      "Sydvestvej",
+      "Højvangsvej",
+      "Vestervej"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "Trafiksikkerhedsplan 2024 (PDF)",
+     "https://www.glostrup.dk/Media/638838531782275017/Trafiksikkerhedsplan%202024,%20endelig%20udgave,%20webtilg%C3%A6ngelig.pdf"
+    ],
+    [
+     "KB 20-11-2024, punkt 15",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/95625/156449"
+    ],
+    [
+     "Trafikplanlægning på glostrup.dk",
+     "https://www.glostrup.dk/borger/veje-og-trafik/trafikfokus-og-tiltag/trafikplanlaegning"
+    ]
+   ]
+  },
+  {
+   "id": "hastighedsplan-2024",
+   "title": "Hastighedsplan i Trafiksikkerhedsplan 2024",
+   "kind": "hastighedsplan",
+   "adopted": "2024-11-20",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Hastighedsplanen (kort s. 31 i Trafiksikkerhedsplan 2024) viser ønsket hastighed på hele vejnettet. 60-70 km/t på overordnede veje med adskilte lette trafikanter, 50 km/t på overordnede veje med boliger, 30-40 km/t på boligveje. Planen konstaterer, at det ikke er nok at sætte et skilt op; fysiske tiltag (bump, indsnævringer, forsætninger) er nødvendige. Kortet er et billede uden vejnavne i teksten; kun veje nævnt i sagstekster er koblet herunder.",
+   "targets": [
+    {
+     "text": "I boligområder er det målsætningen, at der skal oprettes 40 km/t hastighedszoner.",
+     "roads": [],
+     "speed_kmh": 40
+    },
+    {
+     "text": "Hastigheden skal sænkes fra 60 til 50 km/t på flere af de overordnede veje.",
+     "roads": [],
+     "speed_kmh": 50
+    },
+    {
+     "text": "Bjergbakkevej: foreslået 40 km/t, når området trafiksaneres (jf. KB-sagen 20-11-2024). Kriterierne blev opfyldt efter renovering af bump og ny opstribning med cykelbaner (MTEU 01-10-2026).",
+     "roads": [
+      "Bjergbakkevej"
+     ],
+     "speed_kmh": 40
+    },
+    {
+     "text": "Smedebækvej: 40 km/t, når området trafiksaneres (tilføjet efter høringen).",
+     "roads": [
+      "Smedebækvej"
+     ],
+     "speed_kmh": 40
+    }
+   ],
+   "links": [
+    [
+     "Trafiksikkerhedsplan 2024 (PDF), s. 30-31",
+     "https://www.glostrup.dk/Media/638838531782275017/Trafiksikkerhedsplan%202024,%20endelig%20udgave,%20webtilg%C3%A6ngelig.pdf"
+    ],
+    [
+     "KB 20-11-2024, punkt 15",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/95625/156449"
+    ]
+   ]
+  },
+  {
+   "id": "cykelstiplan-2024",
+   "title": "Cykelstiplan i Trafiksikkerhedsplan 2024",
+   "kind": "cykelstiplan",
+   "adopted": "2024-11-20",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Kort over eksisterende og planlagte cykelstier (s. 29) og en uprioriteret liste over ni cykelstiprojekter (s. 37). Cyklister udgør 40 % og fodgængere en tredjedel af de tilskadekomne på kommunens veje. Samlet anlægsoverslag ca. 36-56 mio. kr.",
+   "targets": [
+    {
+     "text": "Brandsbjergvej mellem Ejby Mosevej og Nordre Ringvej: cykelsti, 1-2 mio. kr.",
+     "roads": [
+      "Brandsbjergvej",
+      "Ejby Mosevej",
+      "Nordre Ringvej"
+     ]
+    },
+    {
+     "text": "Statenevej: forlængelse af eksisterende sti til kommunegrænse, 4-6 mio. kr.",
+     "roads": [
+      "Statenevej"
+     ]
+    },
+    {
+     "text": "Smedebækvej fra Bjergbakkevej til kommunegrænse: cykelsti, 2-3 mio. kr.",
+     "roads": [
+      "Smedebækvej",
+      "Bjergbakkevej"
+     ]
+    },
+    {
+     "text": "Erhvervsvej mellem Ejby Industrivej og Ourestien: cykelsti, 4-7 mio. kr.",
+     "roads": [
+      "Erhvervsvej",
+      "Ejby Industrivej"
+     ]
+    },
+    {
+     "text": "Fraligsvej mellem Byparkvej og Poul Bergsøes Vej: cykelsti, 10-16 mio. kr.",
+     "roads": [
+      "Fraligsvej",
+      "Byparkvej",
+      "Paul Bergsøes Vej"
+     ]
+    },
+    {
+     "text": "Tjalfesvej mellem Hovedvejen og Sydvestvej: cykelsti, 3-5 mio. kr.",
+     "roads": [
+      "Tjalfesvej",
+      "Hovedvejen",
+      "Sydvestvej"
+     ]
+    },
+    {
+     "text": "Sydvestvej mellem kommunegrænse og Mjølnersvej: cykelsti, 7-10 mio. kr.",
+     "roads": [
+      "Sydvestvej",
+      "Mjølnersvej"
+     ]
+    },
+    {
+     "text": "Banemarksvej mellem kommunegrænse og Stationsparken inkl. rampe: cykelsti, 3-4 mio. kr.",
+     "roads": [
+      "Banemarksvej",
+      "Stationsparken"
+     ]
+    },
+    {
+     "text": "Stationsparken mellem Banemarksvej og rundkørslen: cykelsti, 2-3 mio. kr. (tilføjet efter høringen, sammen med rampen mellem Stationsparken og Søndre Ringvej).",
+     "roads": [
+      "Stationsparken",
+      "Banemarksvej",
+      "Søndre Ringvej"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "Trafiksikkerhedsplan 2024 (PDF), s. 28-29 og 37",
+     "https://www.glostrup.dk/Media/638838531782275017/Trafiksikkerhedsplan%202024,%20endelig%20udgave,%20webtilg%C3%A6ngelig.pdf"
+    ],
+    [
+     "KB 20-11-2024, punkt 15",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/95625/156449"
+    ]
+   ]
+  },
+  {
+   "id": "hastighedsplan-hovedvejen-2024",
+   "title": "Hastighedsplan for Hovedvejen/Roskildevej",
+   "kind": "hastighedsplan",
+   "adopted": "2024-03-07",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "summary": "Københavns Vestegns Politi foreslog samlede hastigheder på Roskildevej/Hovedvejen. Nuværende: 70 km/t fra Albertslund til Ringvejskrydset, 50 km/t fra Ringvejskrydset til Byparkvej og 70 km/t fra Byparkvej til Brøndby. MTEU besluttede at følge politiets anbefalinger \"så snart, at Politiet har givet samtykke hertil\", \"idet processerne søges fremskyndet\". Politiet afventer dom i en retssag ved Østre Landsret om vejbredde, trafikforanstaltninger og hastighedsgrænse.",
+   "targets": [
+    {
+     "text": "Fra kommunegrænsen mod Albertslund til Nordre Ringvej: 60 km/t",
+     "roads": [
+      "Hovedvejen"
+     ],
+     "speed_kmh": 60
+    },
+    {
+     "text": "Fra Nordre Ringvej til Paul Bergsøes Vej: 50 km/t",
+     "roads": [
+      "Hovedvejen"
+     ],
+     "speed_kmh": 50
+    },
+    {
+     "text": "Fra Paul Bergsøes Vej til kommunegrænsen ved Brøndby: 60 km/t",
+     "roads": [
+      "Hovedvejen"
+     ],
+     "speed_kmh": 60
+    }
+   ],
+   "links": [
+    [
+     "MTEU 07-03-2024, punkt 19",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/98265/160789"
+    ]
+   ]
+  },
+  {
+   "id": "kommuneplan-2025-2037",
+   "title": "Kommuneplan 2025-2037, afsnit Veje, stier og trafik",
+   "kind": "kommuneplan",
+   "adopted": "2025-10-22",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Vedtaget 22. oktober 2025, offentligt bekendtgjort 31. oktober 2025. Vejnettet er inddelt i fem vejklasser; Statenevej nævnes som eksempel på trafikvej, Ejbydalsvej som fordelingsvej. Henviser til Trafiksikkerhedsplan 2024 for den detaljerede udvikling af de kommunale veje. Ingen tillæg om trafik.",
+   "targets": [
+    {
+     "text": "Der er ikke udlagt areal til yderligere udbygning af vejnettet.",
+     "roads": []
+    },
+    {
+     "text": "I planlægningen skal det sikres, at der som udgangspunkt kun må være én overkørsel pr. ejendom.",
+     "roads": []
+    },
+    {
+     "text": "Trafikveje skal fordele trafikken internt og ud af kommunen og i højere grad på de bløde trafikanters præmisser; eksempel: Statenevej.",
+     "roads": [
+      "Statenevej",
+      "Østbrovej",
+      "Paul Bergsøes Vej"
+     ]
+    },
+    {
+     "text": "Fordelingsveje: kun trafik med ærinde i lokalområdet; eksempel: Ejbydalsvej.",
+     "roads": [
+      "Ejbydalsvej",
+      "Vældegårdsvej",
+      "Skovsletten"
+     ]
+    },
+    {
+     "text": "Glostrup Kommune skal være med til at sikre sammenhængen mellem supercykelstinettet og det øvrige stinet.",
+     "roads": []
+    },
+    {
+     "text": "Det Strategiske Vejnet i Glostrup: Motorring 3, Frederikssundmotorvejen, Ring 3 og Hovedvejen.",
+     "roads": [
+      "Motorring 3",
+      "Frederikssundsmotorvejen",
+      "Ring 3",
+      "Hovedvejen"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "Kommuneplan 2025-2037: Veje",
+     "https://glostrup.cowiplan.dk/kommuneplan2025/emner/veje-stier-og-trafik/veje/"
+    ],
+    [
+     "Kommuneplan 2025-2037: Stier",
+     "https://glostrup.cowiplan.dk/kommuneplan2025/emner/veje-stier-og-trafik/stier/"
+    ],
+    [
+     "KB 22-10-2025, punkt 4",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91909/150413"
+    ],
+    [
+     "Kommuneplan på glostrup.dk",
+     "https://www.glostrup.dk/borger/bolig-og-byggeri/kommune-og-lokalplaner/kommuneplan-2025-2037"
+    ]
+   ]
+  },
+  {
+   "id": "skolevejsanalyse-2021",
+   "title": "Skolevejsanalyse 2021",
+   "kind": "andet",
+   "adopted": "2021-04-21",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "summary": "Behandlet på MTEU 21. april 2021 (datoen er behandlingsdatoen, ikke en vedtagelse). Kortlægger transportvaner, skoleruter og utrygge steder. Grundlag for Pulje til Sikre Skoleveje 2022 (9 tiltag + Ejby Mosevej/Ejbydalsvej tilføjet). Fire indsatsområder: målrettet kommunikation, kampagner, trafikpolitik på hvert undervisningssted og inddragelses- og undervisningsforløb.",
+   "targets": [
+    {
+     "text": "Flere elever skal vælge at gå eller cykle til skole i stedet for at blive kørt, især i indskolingen.",
+     "roads": []
+    },
+    {
+     "text": "Ejbyskolen: Ejby Mosevej/Bjergbakkevej - krydset opleves utrygt og svært at overskue; ombygning så krydsarealet opstrammes og mindskes.",
+     "roads": [
+      "Ejby Mosevej",
+      "Bjergbakkevej"
+     ]
+    },
+    {
+     "text": "Ejbyskolen: Ejby Mosevej/Ejbydalsvej - bilister overholder ikke vigepligtsforhold; ombygning med gennemgående fortov.",
+     "roads": [
+      "Ejby Mosevej",
+      "Ejbydalsvej"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "Skolevejsanalyse 2021 (PDF)",
+     "https://www.glostrup.dk/media/10004/Glostrup%20Skolevejsanalyse%202021.pdf"
+    ],
+    [
+     "KB 23-03-2022, punkt 9 (tiltagsliste)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/105985/173085"
+    ]
+   ]
+  },
+  {
+   "id": "trafiksaneringsplan-nordvang-2023",
+   "title": "Trafiksaneringsplan for område 8, Nordvang",
+   "kind": "andet",
+   "adopted": "2023-11-30",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "summary": "Første færdige trafiksaneringsplan efter samme model som Trafiksikkerhedsplan 2024's 12 trafiksaneringsområder (Ejby er område 3 og har ingen plan endnu). Etape 1: vejbump og ændret skiltning, inden for 500.000 kr. på \"Hastighedsdæmpning på villaveje\". Etape 2: ca. 2 mio. kr., gennemførte fortove på 19 lokaliteter, ufinansieret. Ensretning af Sofielundsvej 7.30-8.00 gjort permanent.",
+   "targets": [
+    {
+     "text": "40 km/t-zone i hele Nordvangkvarteret (skiltet sommeren 2024 efter etablering af 10 bump).",
+     "roads": [
+      "Sofielundsvej",
+      "Duevej",
+      "Svalevej",
+      "Tværagervej",
+      "Rødkælkevej",
+      "Lærkevej"
+     ],
+     "speed_kmh": 40
+    },
+    {
+     "text": "Gennemført fortov på tværs af Duevej ved Sofielundsvej.",
+     "roads": [
+      "Duevej",
+      "Sofielundsvej"
+     ]
+    },
+    {
+     "text": "Ekstra cyklistsluse ved lukningen på Sofielundsvej ved Langagervej.",
+     "roads": [
+      "Sofielundsvej",
+      "Langagervej"
+     ]
+    },
+    {
+     "text": "Etape 2: gennemførte fortove på 19 lokaliteter, ca. 2 mio. kr.",
+     "roads": []
+    }
+   ],
+   "links": [
+    [
+     "MTEU 30-11-2023, punkt 9",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/99269/162445"
+    ],
+    [
+     "Trafiksaneringsplan for Nordvang (PDF)",
+     "https://www.glostrup.dk/Media/638838531833057749/Nordvang_Trafiksaneringsplan_24.01.24%20-%20endelig%20udgave.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "lokalplan-el41-ejby-station",
+   "title": "Lokalplan EL41 for letbanestationen Glostrup Ejby",
+   "kind": "lokalplan",
+   "adopted": "2022-02-02",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Muliggør stationsforplads langs den nordgående cykelsti på Nordre Ringvej med vejadgang fra Ejby Industrivej til et afsætningsareal for biler og busser, og en cykelstiforbindelse fra Ejby Industrivej til den nordgående cykelsti, videreført i letbaneprojektet til krydset Nordre Ringvej/Ejbydalsvej.",
+   "targets": [
+    {
+     "text": "Vej- og stiforbindelse mellem Ring 3 og Ejby Industrivejs midterste vestlige vænge.",
+     "roads": [
+      "Ring 3",
+      "Ejby Industrivej"
+     ]
+    },
+    {
+     "text": "Cykelsti fra Ejby Industrivej til den nordgående cykelsti på indersiden af letbanen, ført videre til krydset Nordre Ringvej/Ejbydalsvej.",
+     "roads": [
+      "Ejby Industrivej",
+      "Nordre Ringvej",
+      "Ejbydalsvej"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "KB 02-02-2022 (endelig vedtagelse EL41)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/106409/173909"
+    ]
+   ]
+  },
+  {
+   "id": "lokalplan-el20-2-mosetoften",
+   "title": "Lokalplan EL 20.2 - Daginstitution på Mosetoften",
+   "kind": "lokalplan",
+   "adopted": "2026-09-16",
+   "body": "Kommunalbestyrelsen",
+   "summary": "Ny daginstitution på Mosetoften (privat fællesvej). Høringssvar udtrykte udbredt bekymring for trafik og parkering. Mosetoften er skiltet med 40 km/t. KB vedtog med ændringsforslag om, at delområde 4 udgår (14 mod 5; O, U og V imod). En gruppe borgere i Ejby klagede 18. september 2026 til Planklagenævnet og Miljø- og Fødevareklagenævnet.",
+   "targets": [
+    {
+     "text": "Vejen skal udvides fra ca. 4 meter til mindst 5,5 meter, og der skal anlægges fortov på strækningen fra Mosestien til parkeringspladsen.",
+     "roads": [
+      "Mosetoften"
+     ]
+    },
+    {
+     "text": "Ca. 17 p-pladser mere end i dag.",
+     "roads": [
+      "Mosetoften"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "KB 16-09-2026, punkt 4",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/124741/205105"
+    ],
+    [
+     "MTEU 01-10-2026, punkt 3 (klage)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125820/206688"
+    ]
+   ]
+  },
+  {
+   "id": "lokalplan-el23-ejbysvinget-sti",
+   "title": "Lokalplan EL-23 (2007): planlagt sti Ejbysvinget-Ejby Smedevej",
+   "kind": "lokalplan",
+   "adopted": null,
+   "body": "Kommunalbestyrelsen",
+   "summary": "Ifølge medlemsforslaget 28-01-2026 skulle Lokalplan EL-23 fra 2007 have sikret en stiforbindelse fra Ejbysvinget til Ejby Smedevej, men stien skulle gå gennem et område under Lokalplan EL-21 fra 2001, hvor den ikke er indarbejdet. Beboerne har modsat sig stien, og alle forsøg er strandet. Lokalplanens eksakte vedtagelsesdato er ikke fundet (kun årstallet 2007).",
+   "targets": [
+    {
+     "text": "Stiforbindelse fra Ejbysvinget til Ejby Smedevej (ikke realiseret; vil sandsynligvis kræve ekspropriation).",
+     "roads": [
+      "Ejbysvinget",
+      "Ejby Smedevej"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "KB 28-01-2026, punkt 13",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/90405/148609"
+    ],
+    [
+     "MTEU 09-04-2026, punkt 9",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/89397/147217"
+    ]
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "kb-2022-03-23-pulje-sikre-skoleveje",
+   "date": "2022-03-23",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Pulje til Sikre Skoleveje (Budget 2022)",
+   "summary": "Anlægsbevilling på 3.000.000 kr. til projekt 223052 Pulje til sikre Skoleveje på grundlag af Skolevejsanalyse 2021. 11 tiltag inkl. adfærdstiltag (45.000 kr.). Søren Enemarks (A) ændringsforslag: skolerne kan i samarbejde med lokalrådet fremme andre forslag inden for skolens bevilling. Venstres forslag om at sende sagen tilbage faldt (5 mod 14). Status aug. 2025: 1,9 mio. kr. brugt; Ejby-krydset Mosevej/Ejbydalsvej ombygget for ca. 230.000 kr.; ca. 250.000 kr. tilbage til Statenevej/Bjergbakkevej, som afventede fjernvarme.",
+   "amount_dkk": 3000000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Bjergbakkevej",
+     "what": "Ombygning af kryds, så krydsarealet opstrammes og mindskes. Overslag 360.000 kr. Ikke udført pr. aug. 2025 (afventede fjernvarme); afløst af 1,5 mio.-projektet fra juni 2026."
+    },
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Ejbydalsvej",
+     "what": "Ombygning af kryds med gennemgående fortov. Overslag 100.000 kr. Ombygget for ca. 230.000 kr. (status 27-08-2025); TSP 2024: \"Ombygget i 2023\"."
+    },
+    {
+     "road": "Solsortevej",
+     "junction_with": "Duevej",
+     "what": "Overkørsel forbi Solsortevej, 180.000 kr."
+    },
+    {
+     "road": "Duevej",
+     "junction_with": "Sofielundsvej",
+     "what": "Hævet flade og fjernelse af indsnævring, 600.000 kr."
+    },
+    {
+     "road": "Sofielundsvej",
+     "what": "Ensretning fra Duevej til Ørnevej kl. 7.30-8.30, 75.000 kr."
+    },
+    {
+     "road": "Sportsvej",
+     "what": "To krydsningsheller, 480.000 kr."
+    },
+    {
+     "road": "Stadionvej",
+     "junction_with": "Springholm",
+     "what": "Krydsningshelle på Stadionvej og Springholm, 360.000 kr."
+    },
+    {
+     "road": "Ingersvej",
+     "what": "Overkørsel, 180.000 kr."
+    },
+    {
+     "road": "Florasvej",
+     "what": "Ændrede parkeringsrestriktioner og hævet flade ved sydlig indgang, 200.000 kr."
+    },
+    {
+     "road": "Brøndbyvestervej",
+     "junction_with": "Enighedsvej",
+     "what": "Hævet flade, 420.000 kr."
+    }
+   ],
+   "links": [
+    [
+     "KB 23-03-2022, punkt 9",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/105985/173085"
+    ],
+    [
+     "KB 27-08-2025, punkt 13 (status)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/72120/121228"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2023-08-10-trafikforsoeg-ejbydalsvej",
+   "date": "2023-08-10",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Trafikforsøg på Ejbydalsvej ved Mosestien",
+   "summary": "Kommunen arbejder på et trafikforsøg med midlertidige plastbump før og efter Mosestiens krydsning af Ejbydalsvej, for at teste holdbarhed over vinteren og bilisternes adfærd. Dialog med politiet. Bumpet blev aftalt med Grundejerforeningen Brandsbjerg og finansieres af driften (MTEU 02-05-2024).",
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Ejbydalsvej",
+     "junction_with": "Mosestien",
+     "what": "Midlertidige bump før og efter Mosestiens krydsning."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 10-08-2023, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/100869/164937"
+    ],
+    [
+     "MTEU 02-05-2024, punkt 12",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/97601/159717"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2023-11-30-trafiksanering-nordvang",
+   "date": "2023-11-30",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Trafiksaneringsplan for Nordvang vedtaget",
+   "summary": "Planen vedtaget med ændringer efter 17 høringssvar. Etape 1 (8 bump + skiltning) inden for 500.000 kr.; etape 2 (gennemførte fortove, ca. 2 mio. kr.) til budgetdrøftelse. Ensretning af Sofielundsvej om morgenen gjort permanent.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Sofielundsvej",
+     "what": "Bump, permanent morgenensretning, stele ved Nordvangs Allé, cyklistsluse ved Langagervej."
+    },
+    {
+     "road": "Duevej",
+     "junction_with": "Sofielundsvej",
+     "what": "Gennemført fortov på tværs af Duevej ved Sofielundsvej."
+    },
+    {
+     "road": "Svalevej",
+     "what": "Bump i etape 1; gennemført fortov ved Duevej i etape 2."
+    },
+    {
+     "road": "Lærkevej",
+     "what": "Ekstra bump ved indkørsel til 40 km/t-zonen."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 30-11-2023, punkt 9",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/99269/162445"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2024-01-04-puljemidler-ejby-hovedvejen",
+   "date": "2024-01-04",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Statslige puljemidler: busfremkommelighed i Ejby og trafiksikkerhed på Hovedvejen",
+   "summary": "Puljemidler på 6,12 mio. kr. til busfremkommelighed og letbaneforplads i Ejby (Trafikstyrelsens Pulje til Bedre Busfremkommelighed). Desuden tilskud på 40 % (800.000 kr. af ca. 2 mio. kr.) fra Transportministeriets trafiksikkerhedspulje til tre Hovedvej-projekter: 70 til 60 km/t fra Byparkvej til Motorvejskrydset med dynamiske fartvisere, lukning af hellen ud for Østervej og højresvingsbane mod Tjalfesvej.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejby Industrivej",
+     "what": "Busfremkommelighed og stationsforplads ved Ejby letbanestation (6,12 mio. kr. i puljemidler)."
+    },
+    {
+     "road": "Hovedvejen",
+     "what": "Hastighedsnedsættelse fra 70 til 60 km/t fra Byparkvej til Motorvejskrydset, dynamiske fartvisere (tilskud)."
+    },
+    {
+     "road": "Hovedvejen",
+     "junction_with": "Østervej",
+     "what": "Lukning af hellen ud for Østervej (tilskud)."
+    },
+    {
+     "road": "Hovedvejen",
+     "junction_with": "Tjalfesvej",
+     "what": "Højresvingsbane mod Tjalfesvej (tilskud)."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 04-01-2024, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/99133/162013"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2024-02-28-borgerdrevne-forslag",
+   "date": "2024-02-28",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Borgerdrevne forslag nedlagt (bl.a. Statenevej-forslag)",
+   "summary": "Ordningen med borgerdrevne forslag blev indstillet. Blandt de aktuelle forslag: \"Sikker trafik for bløde trafikanter på Statenevej (foreløbigt 43 stemmer, udløber 9. februar)\".",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Statenevej",
+     "what": "Borgerdrevet forslag om sikker trafik for bløde trafikanter (43 stemmer); ordningen nedlagt."
+    }
+   ],
+   "links": [
+    [
+     "KB 28-02-2024, punkt 10",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/98513/161161"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2024-03-07-hastighedsplan-hovedvejen",
+   "date": "2024-03-07",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Hastighedsplan for Hovedvejen/Roskildevej",
+   "summary": "Politiets anbefalinger følges: 60 km/t fra Albertslund-grænsen til Nordre Ringvej, 50 km/t fra Nordre Ringvej til Paul Bergsøes Vej, 60 km/t derfra til Brøndby. Gennemføres når politiet giver samtykke, som afventer en dom ved Østre Landsret.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Hovedvejen",
+     "what": "60 km/t fra kommunegrænsen mod Albertslund til Nordre Ringvej (i dag 70)."
+    },
+    {
+     "road": "Hovedvejen",
+     "what": "50 km/t fra Nordre Ringvej til Paul Bergsøes Vej."
+    },
+    {
+     "road": "Hovedvejen",
+     "what": "60 km/t fra Paul Bergsøes Vej til kommunegrænsen ved Brøndby (i dag 70 fra Byparkvej)."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 07-03-2024, punkt 19",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/98265/160789"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2024-05-02-trafiksikkerhedsprojekter-2024",
+   "date": "2024-05-02",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "bevilling",
+   "title": "Trafiksikkerhedsprojekter 2024: 40 km/t-zone i Brandsbjergvej-området og Tjalfesvej",
+   "summary": "Puljen \"Hastighedsdæmpning på villaveje\" (500.000 kr./år 2024-2027) bruges i 2024 på højresvingsbane på Hovedvejen ved Tjalfesvej (429.000 kr.) og 40 km/t-zone i Brandsbjergvejsområdet i Ejby (70.000 kr.). Ønsket kom fra Grundejerforening Brandsbjerg. Zonen kræver fire 40 km/t-zonetavler, en chikane på Brandsbjergvej samt chikane og helle på Ejbydalsvej, i første omgang midlertidige pga. fjernvarme. Beslutning om fartvisere på Hovedvejen (183.000 kr.) udskudt til 2025.",
+   "amount_dkk": 499000,
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Ejbydalsvej",
+     "what": "40 km/t-zone: chikane og helle (midlertidigt)."
+    },
+    {
+     "road": "Brandsbjergvej",
+     "what": "40 km/t-zone: chikane (midlertidigt)."
+    },
+    {
+     "road": "Hovedvejen",
+     "junction_with": "Tjalfesvej",
+     "what": "Højresvingsbane mod Tjalfesvej, 429.000 kr. egenfinansiering; ibrugtaget primo 2025."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 02-05-2024, punkt 12",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/97601/159717"
+    ],
+    [
+     "MTEU 15-08-2024, punkt 3 (udført)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/96857/158429"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2024-08-15-bump-ejby",
+   "date": "2024-08-15",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Bump ved indgangen til villavejene i Ejby; 40 km/t i Nordvang",
+   "summary": "\"I Ejby er der ligeledes opsat bump ved indgangen til villavejene. Området har ligeledes en generel hastighedsgrænse på 40 km/h.\" I Nordvangkvarteret er 10 bump etableret, og hele området er nu skiltet 40 km/t.",
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Ejbydalsvej",
+     "what": "Bump ved indgangen til villavejene; generel hastighedsgrænse 40 km/t."
+    },
+    {
+     "road": "Brandsbjergvej",
+     "what": "Bump ved indgangen til villavejene; generel hastighedsgrænse 40 km/t."
+    },
+    {
+     "road": "Sofielundsvej",
+     "what": "Nordvangkvarteret: 10 bump, 40 km/t i hele området."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 15-08-2024, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/96857/158429"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2024-11-20-trafiksikkerhedsplan",
+   "date": "2024-11-20",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Trafiksikkerhedsplan 2024 endeligt vedtaget",
+   "summary": "Vedtaget med ændringer efter 26 høringssvar (høring 26. juni-30. september 2024): cykelsti på del af Stationsparken og rampen til Søndre Ringvej, 40 km/t på Smedebækvej ved trafiksanering \"ligesom den foreslåede hastighed på Bjergbakkevej\", og \"Fælles mål for færdselsundervisningen indarbejdes i skolernes trafikpolitikker\". Der var kun afsat 500.000 kr. til hastighedsdæmpning; intet til sikre skoleveje ud over 2022-puljen.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Bjergbakkevej",
+     "what": "Foreslået 40 km/t, når området trafiksaneres."
+    },
+    {
+     "road": "Smedebækvej",
+     "what": "40 km/t, når området trafiksaneres."
+    },
+    {
+     "road": "Stationsparken",
+     "what": "Planlagt cykelsti mellem Banemarksvej og rundkørslen, samt på rampen til Søndre Ringvej."
+    }
+   ],
+   "links": [
+    [
+     "KB 20-11-2024, punkt 15",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/95625/156449"
+    ],
+    [
+     "MTEU 02-05-2024, punkt 11 (høring)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/97601/159713"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-02-26-ensretning-jernbanevej",
+   "date": "2025-02-26",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Ensretning af Jernbanevej og Glostrup Torv",
+   "summary": "Jernbanevej og Glostrup Torv ensrettes mellem Solvej og indkørslen til selve Glostrup Torv; strækningen ud for Glostrup Torv 2-6 holdes dobbeltrettet i første omgang. Kørebanen er ca. 3,1 m bred; vejen er skiltet med anbefalet 30 km/t.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Jernbanevej",
+     "junction_with": "Solvej",
+     "what": "Ensretning mellem Solvej og indkørslen til Glostrup Torv."
+    },
+    {
+     "road": "Glostrup Torv",
+     "what": "Ensrettet ud for nr. 10; dobbeltrettet ud for nr. 2-6 i første omgang."
+    }
+   ],
+   "links": [
+    [
+     "KB 26-02-2025, punkt 4",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/94437/154373"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2025-04-03-status-sikre-skoleveje",
+   "date": "2025-04-03",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Status: restmidler til sikre skoleveje og cykelpuljeansøgninger",
+   "summary": "Restmidler i Pulje til Sikre Skoleveje: \"Ejby: ca. 230.000 kr. til etablering af krydsombygningen Ejby Mosevej/Ejbydalsvej samt ombygning af krydset Statenevej/Bjergbakkevej\"; Vestervang 840.000 kr. Samlet brugt ca. 1.850.000 kr. af 3 mio. kr. Svingbanen på Hovedvejen ved Tjalfesvej er færdig. Tre ansøgninger til statens Cykelpulje 2025 (Banemarksvej, shunten til Søndre Ringvej, fællessti Søndre Ringvej-Sydvestvej).",
+   "status": "planlagt",
+   "places": [
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Ejbydalsvej",
+     "what": "Restmidler til krydsombygning."
+    },
+    {
+     "road": "Statenevej",
+     "junction_with": "Bjergbakkevej",
+     "what": "Restmidler til ombygning af krydset."
+    },
+    {
+     "road": "Banemarksvej",
+     "what": "Ansøgning til Cykelpulje 2025."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 03-04-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/93837/153417"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2025-05-08-ejby-station-signalkryds",
+   "date": "2025-05-08",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Ejby letbanestation: nyt signalkryds og busstoppested",
+   "summary": "Puljefinansieret projekt i Ejby: ny stationsforplads, beplantning og belysning, signalprioritering og nyt signalkryds på Ejby Industrivej mellem Inco og Wihlborgs som indkørsel til letbanestationen; de tre øvrige kryds renoveres med prioritering; nyt busstoppested på Nordre Ringvej sydgående overfor letbanestationen lige før Ejbydalsvej. Desuden: regeringen har udskudt lovforslaget om lokale hastighedsgrænser.",
+   "status": "planlagt",
+   "places": [
+    {
+     "road": "Ejby Industrivej",
+     "what": "Nyt signalkryds som indkørsel til letbanestationen; tre øvrige kryds renoveres med busprioritering."
+    },
+    {
+     "road": "Nordre Ringvej",
+     "junction_with": "Ejbydalsvej",
+     "what": "Nyt busstoppested i sydgående retning lige før Ejbydalsvej."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 08-05-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/93505/152881"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-08-27-trafiksikkerhedsmidler-status",
+   "date": "2025-08-27",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Trafiksikkerhedsmidler - status og prioritering",
+   "summary": "Vedtaget (14 mod 5, V imod): de midlertidige bump i Ejby fastholdes; midlertidige bump for op til 500 t.kr. ud fra listen, idet Ørnebjergvej erstattes af Rødkælkevej og Sofielunden; 2 x 500 t.kr. fastholdes til Ørnebjergvej efter fjernvarme; cykelsti og rampe ved Banemarksvej oversendes til budget 2026. Venstres ændringsforslag om, at Pulje til sikre skoleveje udgår af finansieringen, faldt (6 mod 13). Afvigende mening (V): \"Venstre kan ikke acceptere, at puljen til sikre skoleveje skal bruges til infrastrukturprojekter rundt om i byen.\"",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejbydalsvej",
+     "what": "De midlertidige bump fastholdes; listen foreslog almindelige asfaltbump (3 stk. sammen med Brandsbjergvej)."
+    },
+    {
+     "road": "Brandsbjergvej",
+     "what": "De midlertidige bump fastholdes."
+    },
+    {
+     "road": "Statenevej",
+     "what": "Mulig placering af 1-2 bump på bumplisten."
+    },
+    {
+     "road": "Mosetoften",
+     "what": "Mulig placering af 1 bump på bumplisten."
+    },
+    {
+     "road": "Ørnebjergvej",
+     "what": "2 x 500.000 kr. fastholdes til trafiksanering efter fjernvarme."
+    },
+    {
+     "road": "Banemarksvej",
+     "what": "Cykelsti og rampe ønskes realiseret; oversendt til budget 2026 (restudfordring 7,85 mio. kr.)."
+    },
+    {
+     "road": "Statenevej",
+     "junction_with": "Bjergbakkevej",
+     "what": "Ca. 250.000 kr. tilbage fra 2022-puljen til ændringer i krydset; afventer fjernvarme."
+    },
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Ejbydalsvej",
+     "what": "Krydset ombygget for ca. 230.000 kr."
+    }
+   ],
+   "links": [
+    [
+     "KB 27-08-2025, punkt 13",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/72120/121228"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-10-08-budget-2026-sikre-skoleveje",
+   "date": "2025-10-08",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2026: Bedre og mere sikre skoleveje",
+   "summary": "\"Der afsættes budget til sikre skoleveje. Disponeres i dialog med skolebestyrelserne.\" Anlæg 3.500 t.kr. i 2026 og 3.500 t.kr. i 2027.",
+   "amount_dkk": 7000000,
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 08-10-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91977/150573"
+    ],
+    [
+     "Budgetaftale 2026 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/181301"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-10-08-budget-2026-villaveje",
+   "date": "2025-10-08",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2026: Puljen til hastighedsdæmpende tiltag fortsættes",
+   "summary": "Pulje til hastighedsdæmpende tiltag på villaveje forlænges til at dække perioden 2027-2029: 500 t.kr. pr. år i 2027, 2028 og 2029.",
+   "amount_dkk": 1500000,
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 08-10-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91977/150573"
+    ],
+    [
+     "Budgetaftale 2026 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/181301"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-10-08-budget-2026-banemarksvej",
+   "date": "2025-10-08",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2026: Cykelsti Banemarksvej og rampe",
+   "summary": "\"Der etableres cykelsti på Banemarksvej og rampe fra Søndre Ringvej til Sydvestvej\" i samarbejde med Brøndby Kommune. Anlæg (t.kr.): 2.008 (2026), 8.558 (2027), -2.339 (2028), -327 (2029).",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Banemarksvej",
+     "what": "Cykelsti."
+    },
+    {
+     "road": "Søndre Ringvej",
+     "junction_with": "Sydvestvej",
+     "what": "Rampe til Sydvestvej."
+    }
+   ],
+   "links": [
+    [
+     "KB 08-10-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91977/150573"
+    ],
+    [
+     "Budgetaftale 2026 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/181301"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-10-08-budget-2026-nyvej-fortove",
+   "date": "2025-10-08",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2026: Nyvej, fortove efter fjernvarme og Fraligsvej",
+   "summary": "Cykelsti på Nyvej: 1.500 t.kr. i 2029. Ekstra budget til fortove og cykelstier efter fjernvarmeudrulning: 1.000 t.kr. i 2028 og 1.000 t.kr. i 2029. Fortov Fraligsvej (forlængelse): 500 t.kr. i 2027.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Nyvej",
+     "what": "Forbedret cykelsti, 1,5 mio. kr. i 2029 (søgt fremrykket nov. 2026)."
+    },
+    {
+     "road": "Fraligsvej",
+     "what": "Forlængelse af fortov, 500.000 kr. i 2027."
+    }
+   ],
+   "links": [
+    [
+     "KB 08-10-2025, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91977/150573"
+    ],
+    [
+     "Budgetaftale 2026 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/181301"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2025-10-22-kommuneplan",
+   "date": "2025-10-22",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Kommuneplan 2025-2037 endeligt vedtaget",
+   "summary": "Kommuneplanen med afsnittet Veje, stier og trafik vedtaget. Ingen trafikspecifikke ændringer efter høringen fundet i sagen.",
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 22-10-2025, punkt 4",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91909/150413"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-01-28-medlemsforslag-ejbysvinget",
+   "date": "2026-01-28",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Sikker skolevej i Ejby (medlemsforslag fra Venstre)",
+   "summary": "Venstre (Torben Martinsen) foreslog, at forvaltningen undersøger trafikale løsninger for en trafiksikker skolevej for børnene fra Ejbysvinget, finansieret af puljen Sikre Skoleveje. Baggrund: stien fra Lokalplan EL-23 (2007) til Ejby Smedevej er aldrig realiseret. Kasper Damsgaards (A) ændringsforslag godkendt: \"Administrationen fremlægger sag i MTEU, som belyser fordele og ulemper ved forskellige løsninger.\"",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejbysvinget",
+     "what": "Mangler trafiksikker skolevej; sag om løsninger bestilt."
+    },
+    {
+     "road": "Ejby Smedevej",
+     "what": "Planlagt sti fra Ejbysvinget (EL-23) ikke realiseret."
+    }
+   ],
+   "links": [
+    [
+     "KB 28-01-2026, punkt 13",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/90405/148609"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-04-09-sikker-skolevej-ejby",
+   "date": "2026-04-09",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Sikker skolevej i Ejby: fem løsninger for Ejbysvinget",
+   "summary": "Fem muligheder vurderet: 1) sti Ejbysvinget-Ejby Smedevej (kræver sandsynligvis ekspropriation); 2) fortov langs Nordre Ringvej mellem Ejbydalsvej og Ejby Smedevej; 3) hul i støjvolden mod Nordre Ringvej (store omkostninger); 4) fortov langs Ejby Mosevej mellem Ejbydalsvej og Ejbytoften; 5) delt sti samme sted (kræver arealerhvervelse; ikke plads under stibroen, så den stopper ved Ejbytoften). Beslutning: løsningen indgår i kommende sag om prioritering af midlerne til Sikre skoleveje.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejbysvinget",
+     "what": "Sagens udgangspunkt: skolevej fra Ejbysvinget."
+    },
+    {
+     "road": "Ejby Smedevej",
+     "junction_with": "Ejbysvinget",
+     "what": "Mulighed 1: sti fra Ejbysvinget."
+    },
+    {
+     "road": "Nordre Ringvej",
+     "what": "Mulighed 2: fortov mellem Ejbydalsvej og Ejby Smedevej; mulighed 3: hul i støjvold."
+    },
+    {
+     "road": "Ejby Mosevej",
+     "what": "Mulighed 4 og 5: fortov eller delt sti mellem Ejbydalsvej og Ejbytoften; fodgængerkrydsning hvor stien slutter."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 09-04-2026, punkt 9",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/89397/147217"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-04-09-slidlag-2026",
+   "date": "2026-04-09",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Slidlag 2026",
+   "summary": "Driftsbevilling på 2.837.125 kr. til nyt slidlag i prioriteret rækkefølge; fjernvarmen begrænser hvor der kan lægges slidlag.",
+   "amount_dkk": 2837125,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Statenevej",
+     "what": "Nyt slidlag mellem Bjergbakkevej og kommunegrænsen til Ballerup (prioritet 1). Delstrækning planlagt efteråret 2026 (MTEU 01-10-2026)."
+    },
+    {
+     "road": "Ejbydalsvej",
+     "what": "Større reparationer; delstrækning fik nyt slidlag i 2026."
+    },
+    {
+     "road": "Sportsvej",
+     "what": "Renovering af bump (også Stadionvej)."
+    },
+    {
+     "road": "Skovsletten",
+     "what": "Slidlag fra Egeskoven mod vest."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 09-04-2026, punkt 15",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/89397/147241"
+    ],
+    [
+     "MTEU 01-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125820/206688"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-04-09-fortove-2026",
+   "date": "2026-04-09",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Renovering af fortove og cykelstier 2026",
+   "summary": "1.566.712 kr. (projekt 223013) til fortove i prioriteret rækkefølge; strækninger med afsluttet fjernvarme prioriteres.",
+   "amount_dkk": 1566712,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Erdalsvej",
+     "what": "Fortov østlig del, Hovedvejen-Dalvangsvej."
+    },
+    {
+     "road": "Kildevej",
+     "what": "Fortov, del af vejen."
+    },
+    {
+     "road": "Rønvej",
+     "what": "Fortov, nordlig del."
+    },
+    {
+     "road": "Hovedvejen",
+     "what": "Dele af cykelstien."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 09-04-2026, punkt 14",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/89397/147237"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-04-29-banemarksvej",
+   "date": "2026-04-29",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Frigivelse af bevilling til cykelstier på Banemarksvej og shunten til Søndre Ringvej",
+   "summary": "Anlægsbevilling på 1.693.000 kr. (A223104U01) og 315.000 kr. (A223108U01) til projektering og udbud. Glostrups samlede udgift ca. 8 mio. kr. netto; tilsagn om 4,3 mio. kr. ekstern finansiering. Licitation primo 2027; anlæg 2027 og 2028. Sammen med Brøndby Kommune.",
+   "amount_dkk": 2008000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Banemarksvej",
+     "what": "Cykelsti; anlæg 2027-2028."
+    },
+    {
+     "road": "Søndre Ringvej",
+     "junction_with": "Banemarksvej",
+     "what": "Cykelstier på rampen (shunten) fra Banemarksvej."
+    }
+   ],
+   "links": [
+    [
+     "KB 29-04-2026, punkt 6",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/121565/200861"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-06-04-hastighedsdaempning-villaveje",
+   "date": "2026-06-04",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Hastighedsdæmpning på villaveje 2026",
+   "summary": "2026-midlerne (godt 500 t.kr.) bruges til 3 asfaltbump på Vældegårdsvej i stedet for gummibump og gennemførte fortove i Nordvangkvarteret. Status: i 2024 hastighedsdæmpende tiltag på Ejbydalsvej og Brandsbjergvej i Ejby; i 2025 23 gummibump fordelt over kommunen. Sofielundsvej/Glentevej tilføjet bruttolisten.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Vældegårdsvej",
+     "what": "3 asfaltbump erstatter 3 gummibump."
+    },
+    {
+     "road": "Sofielundsvej",
+     "junction_with": "Duevej",
+     "what": "Gennemført fortov."
+    },
+    {
+     "road": "Sofielundsvej",
+     "junction_with": "Ørnevej",
+     "what": "Gennemført fortov."
+    },
+    {
+     "road": "Duevej",
+     "junction_with": "Solsortevej",
+     "what": "Gennemført fortov."
+    },
+    {
+     "road": "Sofielundsvej",
+     "junction_with": "Blåmejsevej",
+     "what": "Gennemført fortov."
+    },
+    {
+     "road": "Sofielundsvej",
+     "junction_with": "Glentevej",
+     "what": "På bruttolisten."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 04-06-2026, punkt 16",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/122789/202441"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-06-24-sikre-skoleveje-2026-2027",
+   "date": "2026-06-24",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Fordeling af midler til Sikre Skoleveje 2026-2027",
+   "summary": "3,5 mio. kr. i både 2026 og 2027, prioriteret efter møder med alle 4 skolebestyrelser. MTEU godkendte projektlisten, men udskød Mjølnersvej (6 mio. kr.) og Ejby Mosevej (4,85 mio. kr.) til budgetprocessen; 2,370 mio. kr. frigives i 2026, rest søges overført til 2027. KB godkendte med Thomas Eggert Sørensens (U) ændringsforslag: skiltning (indkørsel forbudt) fastholdes, men trafikregulering via skolepatrulje udgår. Anlægsoverslag er administrationens, undtagen Ejby Mosevej (rådgiver). Fem projekter markeret som mest trafiksikkerhed for pengene (*).",
+   "amount_dkk": 2370000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Bjergbakkevej",
+     "junction_with": "Statenevej",
+     "what": "* Krydset (Ejby Mosevej/Bjergbakkevej/Statenevej) opleves meget stort, utrygt og svært at overskue; ombygges, så krydsarealet opstrammes og indsnævres, 1.500.000 kr."
+    },
+    {
+     "road": "Sofielundsvej",
+     "what": "To ekstra tavler med motorkøretøjer forbudt (venstresving ud 7.30-8.00), under 10.000 kr."
+    },
+    {
+     "road": "Ejby Torvevej",
+     "what": "Parkeringsforbud langs skolen, under 10.000 kr."
+    },
+    {
+     "road": "Ejby Torvevej",
+     "what": "Rampe mellem kørebane og fortov ved skolen til cykler, under 10.000 kr."
+    },
+    {
+     "road": "Statenevej",
+     "what": "Tavler med \"Skolebørn\" rundt om skolen (også Ejby Torvevej), under 20.000 kr."
+    },
+    {
+     "road": "Ejby Torvevej",
+     "junction_with": "Ejbytoften",
+     "what": "Indkørselsforbud for bilister, under 20.000 kr."
+    },
+    {
+     "road": "Stadionvej",
+     "what": "Kys og Kør med tydelig skiltning, under 50.000 kr."
+    },
+    {
+     "road": "Hvissinge Torv",
+     "what": "* Bedre krydsning af Bystien, 100.000-200.000 kr."
+    },
+    {
+     "road": "Egeskoven",
+     "what": "* Kys og Kør med fortov og indkørselsforbud ved skolestart, 350.000 kr."
+    },
+    {
+     "road": "Bøgeskoven",
+     "what": "Kys og Kør og fortov, 200.000 kr."
+    },
+    {
+     "road": "Florasvej",
+     "what": "Lovpligtig skiltning ved fodgængerfeltet for skolepatrulje, opmaling, 20.000 kr."
+    },
+    {
+     "road": "Gerdasvej",
+     "what": "Forvarsel om forbud mod at køre op ad Florasvej, under 10.000 kr."
+    },
+    {
+     "road": "Erdalsvej",
+     "what": "Indkørsel forbudt fra Liljendalsvej mod tunnellen om morgenen (undtagen beboere), under 10.000 kr."
+    },
+    {
+     "road": "Ingersvej",
+     "what": "Tre skilte om skole, 10.000 kr.; skolepatrulje-regulering udgik i KB."
+    }
+   ],
+   "links": [
+    [
+     "KB 24-06-2026, punkt 10",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123101/203141"
+    ],
+    [
+     "MTEU 04-06-2026, punkt 14",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/122789/202433"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-06-24-ejby-mosevej-delte-stier-udskudt",
+   "date": "2026-06-24",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Delte stier på Ejby Mosevej udskudt til budgetprocessen",
+   "summary": "* Delte stier for gående og cyklister langs Ejby Mosevej mellem Ejbydalsvej og Ejbytoften samt to fodgængerfelter, 4.850.000 kr. (rådgiverberegnet). Problem: \"Der mangler fortov på den ene side af Ejby Mosevej, så børnene fra Ejbysvinget skal krydse Ejby Mosevej to gange i uregulerede krydsninger\". Ansøgt 50 % fra Vejdirektoratets cykelpulje, svar ventet september 2026. Udskudt til budgetprocessen; finansieret i Budget 2027 (850 t.kr. 2027, 4.000 t.kr. 2028).",
+   "amount_dkk": 4850000,
+   "status": "udskudt",
+   "places": [
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Ejbytoften",
+     "what": "Delte stier mellem Ejbydalsvej og Ejbytoften + to fodgængerfelter, 4,85 mio. kr.; udskudt juni 2026, finansieret i Budget 2027."
+    },
+    {
+     "road": "Ejbysvinget",
+     "what": "Børnene skal krydse Ejby Mosevej to gange i uregulerede krydsninger."
+    }
+   ],
+   "links": [
+    [
+     "KB 24-06-2026, punkt 10",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123101/203141"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-06-24-mjoelnersvej-udskudt",
+   "date": "2026-06-24",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Bredere fortove og cykelstier på Mjølnersvej udskudt",
+   "summary": "* Vestervangskolen: fortove og cykelstier for smalle; bredere fortove og reelle cykelstier samt bedre afmærkning i krydset Mjølnersvej/Hermods Allé, 6.000.000 kr. Udskudt til budgetprocessen; finansieret i Budget 2027 (1.000 + 5.000 t.kr.).",
+   "amount_dkk": 6000000,
+   "status": "udskudt",
+   "places": [
+    {
+     "road": "Mjølnersvej",
+     "what": "Bredere fortove og reelle cykelstier, 6 mio. kr.; udskudt, derefter finansieret i Budget 2027."
+    },
+    {
+     "road": "Mjølnersvej",
+     "junction_with": "Hermods Allé",
+     "what": "Bedre afmærkning i krydset."
+    }
+   ],
+   "links": [
+    [
+     "KB 24-06-2026, punkt 10",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123101/203141"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-08-13-parkering-villaveje",
+   "date": "2026-08-13",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Forsøg med parkeringsforbud i én vejside på villaveje nær bymidten",
+   "summary": "Forsøg på Højvangsvej og Højtoftevej; evaluering forventet medio 2027.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Højvangsvej",
+     "what": "Parkeringsforbud i én vejside (forsøg)."
+    },
+    {
+     "road": "Højtoftevej",
+     "what": "Parkeringsforbud i én vejside (forsøg)."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 13-08-2026, punkt 10",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123699/203795"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-08-13-supercykelstier",
+   "date": "2026-08-13",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Finansiering af supercykelstisamarbejdet",
+   "summary": "Region Hovedstaden er ude af samarbejdet fra 2026. Forhøjet bidrag (fra 31.100 kr. til ca. 62.500 kr. i 2027) oversendt til budget 2027, betinget af besparelser i sekretariatet eller anden finansiering. Budget 2027: \"Fornyet støtte til supercykelstisamarbejdet\", 32 t.kr. pr. år.",
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "MTEU 13-08-2026, punkt 11",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123699/203799"
+    ],
+    [
+     "Budgetaftale 2027 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-09-16-el20-2-mosetoften",
+   "date": "2026-09-16",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Lokalplan EL 20.2 vedtaget: vejudvidelse og fortov på Mosetoften",
+   "summary": "Daginstitution på Mosetoften med vejudvidelse fra ca. 4 m til mindst 5,5 m, fortov fra Mosestien til parkeringspladsen og ca. 17 ekstra p-pladser. Vedtaget med ændringsforslag (delområde 4 udgår), 14 mod 5. Afvigende mening (O, U, V): \"ringe trafikale forhold\". Klage indgivet 18. september 2026.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Mosetoften",
+     "what": "Vejudvidelse til mindst 5,5 m, fortov fra Mosestien til parkeringspladsen, ca. 17 ekstra p-pladser. Skiltet 40 km/t."
+    }
+   ],
+   "links": [
+    [
+     "KB 16-09-2026, punkt 4",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/124741/205105"
+    ],
+    [
+     "MTEU 01-10-2026, punkt 3 (klage)",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125820/206688"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-09-16-ejby-mosevej-30-forhoering",
+   "date": "2026-09-16",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Forhøring om byudvikling på Ejby Mosevej 30 (400 boliger)",
+   "summary": "8 ugers forhøring godkendt (14 mod 5; O, U, V imod). AKF Holding vil bygge ca. 400 boliger, dagligvarebutik og P-hus (254 biler) + 248 p-pladser på terræn. \"AKF har tilbudt at anlægge og finansiere en cykelsti og et fortov langs Ejby Mosevej på deres side af vejen\", hvis de opnår byggeret. Planprocessen skal have \"fokus på trafiksikkerhed og at minimere en trafikforøgelse på Ejby Mosevej\". Venstres forslag om en helhedsplan for Ejby faldt.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejby Mosevej",
+     "what": "Tilbud fra bygherre om cykelsti og fortov på nordsiden ved nr. 30; risiko for mere trafik."
+    },
+    {
+     "road": "Nordre Ringvej",
+     "what": "Støj over 58 dB; 63-73 dB inden for 30 m."
+    }
+   ],
+   "links": [
+    [
+     "KB 16-09-2026, punkt 6",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/124741/205113"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-10-01-bjergbakkevej-40",
+   "date": "2026-10-01",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Bjergbakkevej: 40 km/t og cykelbaner",
+   "summary": "\"Jf. Glostrup Kommunes trafiksikkerhedsplan fra 2024 er der en målsætning om at sænke hastigheden på Bjergbakkevej til 40 km/t.\" Efter ny asfalt (fjernvarme) og renovering af 5 vejbump er kriterierne opfyldt, når vejen nyopstribes med cykelbaner i begge sider. Kørebanen bliver smallere; cykelbanerne 1.2 m. Nyopstribning forventet medio oktober. Gælder også en kort strækning af Ejby Mosevej og Statenevej ud for Bjergbakkevej.",
+   "status": "planlagt",
+   "places": [
+    {
+     "road": "Bjergbakkevej",
+     "what": "40 km/t, cykelbaner 1.2 m i hver side, 5 renoverede vejbump, nyt slidlag i 2026."
+    },
+    {
+     "road": "Ejby Mosevej",
+     "junction_with": "Bjergbakkevej",
+     "what": "Kort strækning ud for Bjergbakkevej: ny opstribning og hastighed."
+    },
+    {
+     "road": "Statenevej",
+     "junction_with": "Bjergbakkevej",
+     "what": "Kort strækning ud for Bjergbakkevej: ny opstribning og hastighed; nyt slidlag på delstrækning efterår 2026."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 01-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125820/206688"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-ejby-mosevej",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Sikre skoleveje - fortov/cykelsti på Ejby Mosevej ved skolen",
+   "summary": "\"Der afsættes budget til fortov og cykelsti på Ejby Mosevej ved skolen.\" Anlæg 850 t.kr. i 2027 og 4.000 t.kr. i 2028 (i alt 4,85 mio. kr., samme beløb som delte stier-projektet). Budgetaftalen indgået af S, V, SF, K, Bylisten, Ø, LA og R. Fordelingen passer med projektering i 2027 og anlæg i 2028.",
+   "amount_dkk": 4850000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Ejby Mosevej",
+     "what": "Fortov/cykelsti ved skolen: 850.000 kr. (2027) + 4.000.000 kr. (2028). Strækningen er ikke angivet i budgettet; beløbet svarer til delte stier mellem Ejbydalsvej og Ejbytoften."
+    }
+   ],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 2",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-mjoelnersvej",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Sikre skoleveje - cykelsti på Mjølnersvej",
+   "summary": "\"Der afsættes budget til cykelsti på Mjølnersvej.\" Anlæg 1.000 t.kr. i 2027 og 5.000 t.kr. i 2028.",
+   "amount_dkk": 6000000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Mjølnersvej",
+     "what": "Cykelsti: 1.000.000 kr. (2027) + 5.000.000 kr. (2028)."
+    }
+   ],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 3",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-pulje-sikre-skoleveje",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Forlængelse af pulje til sikre skoleveje",
+   "summary": "\"Der afsættes puljebeløb til flere initiativer vedr. sikre skoleveje i 2028-2030. Puljerne de kommende år udmøntes i dialog og samarbejde med skolebestyrelserne.\" Anlæg (t.kr.): -3.521 (2027), 1.000 (2028), 5.000 (2029), 1.000 (2030). Den negative 2027-post er ikke forklaret i bilaget.",
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 4",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-asfalt",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Større pulje til asfaltering",
+   "summary": "\"Der afsættes midler til øget vedligehold og retablering af asfalt efter gravearbejder og nedslidning.\" 2.000 t.kr. i 2027, 2028 og 2029.",
+   "amount_dkk": 6000000,
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 4",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-parkering-daginstitution-ejby",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Ekstra parkeringspladser ved ny daginstitution i Ejby",
+   "summary": "\"Der afsættes budget til etablering af yderligere parkeringspladser ved den nye daginstitution i Ejby. Projektet sammentænkes med den øvrige vejudvidelse.\" 300 t.kr. i 2027 og 3.200 t.kr. i 2028.",
+   "amount_dkk": 3500000,
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Mosetoften",
+     "what": "Ekstra parkeringspladser, sammentænkt med vejudvidelsen: 3,5 mio. kr."
+    }
+   ],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 2",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-10-07-budget-2027-sydvestvej-tilskud",
+   "date": "2026-10-07",
+   "body": "Kommunalbestyrelsen",
+   "kind": "bevilling",
+   "title": "Budget 2027: Statsligt tilskud til cykelsti ved Sydvestvej",
+   "summary": "\"Der modtages tilskud fra den statslige cykelstipulje til etablering af cykelsti i tilknytning til Sydvestvej.\" Indtægt 2.250 t.kr. i 2028.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Sydvestvej",
+     "what": "Cykelsti (fællessti mod Søndre Ringvej) med 2,25 mio. kr. i statstilskud."
+    }
+   ],
+   "links": [
+    [
+     "KB 07-10-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/125677/206397"
+    ],
+    [
+     "Budgetaftale 2027 (PDF), s. 5",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-11-05-kryds-bjergbakkevej-statenevej",
+   "date": "2026-11-05",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Ombygning af krydset Bjergbakkevej / Statenevej",
+   "summary": "Projektet (1,5 mio. kr., vedtaget i KB 24-06-2026) \"har længe været et ønske fra Ejbyskolen\". Krydset indsnævres til én bane i hver retning, med hævet flade, gennemført fortov på tværs af Bjergbakkevej og cykelbaner på Bjergbakkevej helt op til krydset. \"Hastigheden på Statenevej nedsættes til 40 km/t, hvor der i dag er en hastighedsgrænse på 50 km/t.\"",
+   "amount_dkk": 1500000,
+   "status": "planlagt",
+   "places": [
+    {
+     "road": "Bjergbakkevej",
+     "junction_with": "Statenevej",
+     "what": "Én bane i hver retning, hævet flade, gennemført fortov på tværs af Bjergbakkevej, cykelbaner op til krydset."
+    },
+    {
+     "road": "Statenevej",
+     "what": "Hastighed nedsættes fra 50 til 40 km/t."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 05-11-2026, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/126668/207596"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2026-11-05-nyvej",
+   "date": "2026-11-05",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Cykelsti på Nyvej: fremrykning og belægning udsat",
+   "summary": "Forslag om at fremrykke 1,5 mio. kr. fra 2029 til 2027 (samtidig med fjernvarmen) og evt. Bretagneklinker for 4,35 mio. kr. \"Sagen udsat, idet der fremlægges nyt overslag inkl. skitse for fortov i betonfliser.\" Budget 2027 nævner: \"Der etableres selvstændig cykelsti og nye fortove på Nyvej.\"",
+   "amount_dkk": 1500000,
+   "status": "udskudt",
+   "places": [
+    {
+     "road": "Nyvej",
+     "what": "Asfaltcykelstier i begge sider; fremrykning og belægning udsat."
+    }
+   ],
+   "links": [
+    [
+     "MTEU 05-11-2026, punkt 8",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/126668/207616"
+    ],
+    [
+     "Budgetaftale 2027 (PDF)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/247225"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-11-25-skoledistrikter-nordre-ringvej",
+   "date": "2026-11-25",
+   "body": "Kommunalbestyrelsen",
+   "kind": "orientering",
+   "title": "Skoledistrikter 2027/2028: høringssvar om skoleveje",
+   "summary": "I distriktssagen opfordrer Vestervangskolens bestyrelse til \"en fremtidssikret strategi for at sikre trafiksikker skolevej på tværs af Nordre Ringvej\"; Skovvangskolen: der bør lægges vægt på korte og sikre skoleveje. Ca. 5 elever fra Nordvangsdistriktet kan blive tilbudt plads i Ejby. Ingen trafikbeslutning i sagen.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Nordre Ringvej",
+     "what": "Skolebestyrelse efterlyser strategi for trafiksikker krydsning."
+    }
+   ],
+   "links": [
+    [
+     "KB 25-11-2026, punkt 17",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/127076/208492"
+    ]
+   ]
+  }
+ ]
+}
