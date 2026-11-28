@@ -71,7 +71,7 @@
     <label for="mode" class="sub" style="margin-bottom:4px">Visning</label>
     <select id="mode">
       <option value="vejregler">Vejregler: veje og kryds i Ejby</option>
-      <option value="hastighedsplan-2024">Ambition: 40 km/t på boligveje</option>
+      <option value="hastighedsplan-2024">Hastighedsplan: 30 og 40 km/t</option>
     </select>
   </section>
 
@@ -101,18 +101,18 @@
     </section>
     <section>
       <h2>Udvikling</h2>
-      <svg id="amb-chart" viewBox="0 0 320 150" width="100%" role="img" aria-label="Km boligvej med 40 km/t over tid"></svg>
+      <svg id="amb-chart" viewBox="0 0 320 150" width="100%" role="img" aria-label="Km vej med planens hastighed over tid"></svg>
       <p class="mini" id="amb-measure"></p>
     </section>
     <section>
-      <h2>Endnu ikke 40 km/t</h2>
+      <h2>Endnu ikke planens hastighed</h2>
       <ol id="amb-missing" class="rows"></ol>
     </section>
     <section>
       <div class="filters">
-        <span class="filters"><span class="bar" style="background:var(--green)"></span>40 km/t eller lavere</span>
+        <span class="filters"><span class="bar" style="background:var(--green)"></span>Opfylder planen</span>
         <span class="filters"><span class="bar" style="background:var(--violet)"></span>Besluttet</span>
-        <span class="filters"><span class="bar" style="background:var(--blue)"></span>Endnu ikke 40 km/t</span>
+        <span class="filters"><span class="bar" style="background:var(--blue)"></span>Endnu ikke 30 eller 40 km/t</span>
       </div>
     </section>
   </div>
@@ -166,6 +166,8 @@ const fmtDate = (d) => d && d.length === 10 ? `${d.slice(8)}-${d.slice(5, 7)}-${
 
 const w = (pairs) => ["interpolate", ["exponential", 2], ["zoom"], ...pairs.flat()];
 const metres = (m, extraPx = 0) => w([[12, m * 0.08 + extraPx], [16, m * 1.25 + extraPx], [20, m * 20 + extraPx]]);
+const PATH_CASING = w([[12, 1.5], [16, 2.2 * 1.25 + 1], [20, 2.2 * 20 + 1]]);
+const PATH_FILL = w([[13, 0], [16, 2.2 * 1.25], [20, 2.2 * 20]]);
 const roadClasses = [["motorway", 14], ["trunk", 12], ["primary", 11], ["secondary", 9], ["tertiary", 8], ["minor", 6.5], ["service", 3.5]];
 const LOCAL = typeof LOCAL_BASEMAP === "string";
 const roadFilter = (cls) => LOCAL ? ["==", ["get", "kind"], cls] : ["all", ["==", ["get", "class"], cls], ["!=", ["get", "brunnel"], "tunnel"], ["!", ["in", ["coalesce", ["get", "service"], ""], ["literal", ["driveway", "parking_aisle"]]]]];
@@ -177,8 +179,8 @@ const style = LOCAL ? {
     { id: "bg", type: "background", paint: { "background-color": "#fff" } },
     { id: "water", type: "fill", source: "base", filter: ["==", ["get", "kind"], "water"], paint: { "fill-color": "#eef1f3", "fill-outline-color": GREY } },
     { id: "rail", type: "line", source: "base", filter: ["==", ["get", "kind"], "rail"], paint: { "line-color": INK, "line-width": 1, "line-dasharray": [4, 4] } },
-    { id: "path-casing", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": metres(2.2, 1) } },
-    { id: "path", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": metres(2.2) } },
+    { id: "path-casing", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": PATH_CASING } },
+    { id: "path", type: "line", source: "base", filter: ["==", ["get", "kind"], "path"], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": PATH_FILL } },
     ...roadClasses.map(([cls, m]) => ({ id: `road-casing-${cls}`, type: "line", source: "base", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": INK, "line-width": metres(m, 1.2) } })),
     ...roadClasses.map(([cls, m]) => ({ id: `road-${cls}`, type: "line", source: "base", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": metres(m) } })),
     { id: "building", type: "fill", source: "base", filter: ["==", ["get", "kind"], "building"], paint: { "fill-color": "#efefef", "fill-outline-color": BUILDING } },
@@ -191,8 +193,8 @@ const style = LOCAL ? {
     { id: "bg", type: "background", paint: { "background-color": "#fff" } },
     { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": "#eef1f3", "fill-outline-color": GREY } },
     { id: "rail", type: "line", source: "omt", "source-layer": "transportation", filter: ["==", ["get", "class"], "rail"], paint: { "line-color": INK, "line-width": 1, "line-dasharray": [4, 4] } },
-    { id: "path-casing", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": metres(2.2, 1) } },
-    { id: "path", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": metres(2.2) } },
+    { id: "path-casing", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": GREY, "line-width": PATH_CASING } },
+    { id: "path", type: "line", source: "omt", "source-layer": "transportation", filter: ["in", ["get", "class"], ["literal", ["path", "track"]]], layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": PATH_FILL } },
     ...roadClasses.map(([cls, m]) => ({ id: `road-casing-${cls}`, type: "line", source: "omt", "source-layer": "transportation", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": INK, "line-width": metres(m, 1.2) } })),
     ...roadClasses.map(([cls, m]) => ({ id: `road-${cls}`, type: "line", source: "omt", "source-layer": "transportation", filter: roadFilter(cls), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": metres(m) } })),
     { id: "building", type: "fill", source: "omt", "source-layer": "building", minzoom: 14, paint: { "fill-color": "#efefef", "fill-outline-color": BUILDING } },
@@ -242,6 +244,7 @@ function decisionsFor(review, politik) {
     .filter((d) => (d.places || []).some((p) => roads.includes(p.road) && (review.kind === "strækning" ? !p.junction_with : roads.includes(p.junction_with))))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
+const decisionsHtml = (ds) => (ds.length ? `<h2>Beslutninger</h2><ul class="decisions">${ds.map((d) => `<li><span class="chip ${d.status === "udskudt" || d.status === "afvist" ? "ukendt" : "besluttet"}">${esc(d.status)}</span> <span class="num">${fmtDate(d.date)}</span> · ${esc(d.body)}<br><b>${esc(d.title)}</b>${d.amount_dkk ? ` · <span class="num">${Number(d.amount_dkk).toLocaleString("da-DK")} kr.</span>` : ""}<div class="mini">${esc(d.summary)}</div>${(d.links || []).map(([l, u]) => `<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</li>`).join("")}</ul>` : "");
 const isPending = (d) => ["vedtaget", "planlagt"].includes(d.status) && (d.amount_dkk || d.kind === "bevilling" || d.status === "planlagt");
 
 function start(reviews, politik, areas, speedPlan) {
@@ -289,7 +292,9 @@ function start(reviews, politik, areas, speedPlan) {
   const pinLayers = ["pins-label", "pins-bubble", "pins"].filter((id) => map.getLayer(id));
   map.on("click", (ev) => {
     const hit = map.queryRenderedFeatures(ev.point, { layers: pinLayers })[0];
-    if (hit) show(byId[hit.properties.id]);
+    if (hit) return show(byId[hit.properties.id]);
+    const road = map.getLayoutProperty("speed", "visibility") === "visible" && map.queryRenderedFeatures(ev.point, { layers: ["speed"] })[0];
+    if (road) showRoad(road.properties.name);
   });
   for (const layer of [...pinLayers, "speed"]) {
     map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
@@ -343,10 +348,42 @@ function start(reviews, politik, areas, speedPlan) {
       ${section("mangler", "mangler", forb)}
       ${section("ukendt", "ukendt", (n) => `${n} kan ikke vurderes`)}
       ${section("opfylder", "ok", (n) => `${n} opfylder vejreglerne`)}
-      ${ds.length ? `<h2>Beslutninger</h2><ul class="decisions">${ds.map((d) => `<li><span class="chip ${d.status === "udskudt" || d.status === "afvist" ? "ukendt" : "besluttet"}">${esc(d.status)}</span> <span class="num">${fmtDate(d.date)}</span> · ${esc(d.body)}<br><b>${esc(d.title)}</b>${d.amount_dkk ? ` · <span class="num">${Number(d.amount_dkk).toLocaleString("da-DK")} kr.</span>` : ""}<div class="mini">${esc(d.summary)}</div>${(d.links || []).map(([l, u]) => `<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</li>`).join("")}</ul>` : ""}
+      ${decisionsHtml(ds)}
       ${(r.facts_needed || []).length ? `<h2>Ikke oplyst</h2><ul class="imp">${r.facts_needed.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
     document.getElementById("detail").hidden = false;
     document.getElementById("detail").scrollTop = 0;
+  }
+
+  function showRoad(name) {
+    const segs = speedPlan.roads.filter((r) => r.name === name);
+    const totalKm = segs.reduce((t, r) => t + lineKm(r.geometry), 0);
+    const okKm = segs.filter((r) => r.ok).reduce((t, r) => t + lineKm(r.geometry), 0);
+    const allOk = segs.every((r) => r.ok);
+    const signed = [...new Set(segs.map((r) => r.maxspeed))].map((v) => (v == null ? "ikke skiltet (50 km/t i byzone)" : `${v} km/t`)).join(" / ");
+    const planned = [...new Set(segs.map((r) => `${r.target_kmh} km/t-${r.plan_shape}`))].join(" / ");
+    const decidedText = segs.find((r) => r.decided)?.decided;
+    const ds = politik.decisions.filter((d) => (d.places || []).some((pl) => pl.road === name && !pl.junction_with)).sort((a, b) => b.date.localeCompare(a.date));
+    const review = reviews.find((x) => x.kind === "strækning" && x.name === name);
+    const bounds = new maplibregl.LngLatBounds();
+    segs.forEach((r) => r.geometry.forEach((c) => bounds.extend(c)));
+    map.fitBounds(bounds, { padding: map.getContainer().clientWidth > 760 ? { top: 60, bottom: 60, left: 60, right: 520 } : 40, maxZoom: 17 });
+    const detail = document.getElementById("detail");
+    detail.innerHTML = `
+      <button class="close secondary outline" onclick="document.getElementById('detail').hidden = true">Luk ✕</button>
+      <h1>${esc(name)}</h1>
+      <p class="sub num">Vej · ${fmtKm(totalKm)} km</p>
+      <h2 class="sec ${allOk ? "ok" : "mangler"}">${svgIcon(allOk ? "ok" : "mangler")}<span>${allOk ? "Opfylder planen" : "Endnu ikke planens hastighed"}</span></h2>
+      <ul class="items">
+        <li><div class="ck">Skiltet</div><div class="mini">${esc(signed)}</div></li>
+        <li><div class="ck">Planen</div><div class="mini">${esc(planned)} · Hastighedsplan 2024, kort s. 31</div></li>
+        ${!allOk && okKm > 0 ? `<li><div class="ck">Opfylder</div><div class="mini num">${fmtKm(okKm)} af ${fmtKm(totalKm)} km</div></li>` : ""}
+        ${decidedText ? `<li><div class="ck"><span class="chip besluttet">Besluttet</span></div><div class="mini">${esc(decidedText)}</div></li>` : ""}
+      </ul>
+      ${decisionsHtml(ds)}
+      ${review ? `<p style="margin-top:16px"><a href="#" id="to-review">Se vejregler for ${esc(name)}</a></p>` : ""}`;
+    if (review) detail.querySelector("#to-review").onclick = (ev) => { ev.preventDefault(); setMode("vejregler"); show(review); };
+    detail.hidden = false;
+    detail.scrollTop = 0;
   }
 
   const loadStatus = () => fetch("data/osm-status.json").then((r) => (r.ok ? r.json() : { results: {} })).then((st) => st.results || {});
@@ -368,7 +405,7 @@ function start(reviews, politik, areas, speedPlan) {
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
     map.setLayoutProperty("speed", "visibility", amb ? "visible" : "none");
-    if (amb) renderAmbition(speedPlan, politik);
+    if (amb) renderAmbition(speedPlan, politik, showRoad);
     select.value = mode;
     history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
   };
@@ -376,7 +413,7 @@ function start(reviews, politik, areas, speedPlan) {
   setMode(location.hash.slice(1) === "hastighedsplan-2024" ? "hastighedsplan-2024" : "vejregler");
 }
 
-function renderAmbition(plan, politik) {
+function renderAmbition(plan, politik, showRoad) {
   const source = politik.ambitions.find((a) => a.id === plan.source_ambition);
   const now = plan.series[plan.series.length - 1];
   const decidedKm = plan.roads.filter((r) => !r.ok && r.decided).reduce((s, r) => s + lineKm(r.geometry), 0);
@@ -388,7 +425,7 @@ function renderAmbition(plan, politik) {
 
   const svg = document.getElementById("amb-chart");
   const W = 320, H = 150, L = 30, R = 10, T = 12, B = 22;
-  const total = Math.max(...plan.series.map((s) => s.km_total));
+  const total = now.km_total;
   const years = plan.series.map((s) => new Date(s.date === "nu" ? Date.now() : s.date).getTime());
   const x0 = Math.min(...years), x1 = Math.max(...years);
   const x = (t) => L + ((t - x0) / (x1 - x0)) * (W - L - R);
@@ -398,7 +435,7 @@ function renderAmbition(plan, politik) {
   svg.style.color = "var(--pico-muted-color)";
   svg.innerHTML = `
     <line x1="${L}" y1="${y(total)}" x2="${W - R}" y2="${y(total)}" stroke="currentColor" stroke-dasharray="3 3" stroke-width="0.8"/>
-    <text x="${L}" y="${y(total) - 3}" font-size="9" fill="currentColor">Alle boligveje · ${fmtKm(total)} km</text>
+    <text x="${L}" y="${y(total) - 3}" font-size="9" fill="currentColor">Alle veje i planen · ${fmtKm(total)} km</text>
     <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" style="stroke:var(--pico-muted-border-color)" stroke-width="0.8"/>
     <path d="M${pts.join(" L")} L${lastX},${H - B} L${L},${H - B} Z" style="fill:var(--area-ok)"/>
     <path d="M${pts.join(" L")}" fill="none" style="stroke:var(--green)" stroke-width="2"/>
@@ -407,13 +444,13 @@ function renderAmbition(plan, politik) {
     <text x="${L - 4}" y="${y(0) + 3}" font-size="9" fill="currentColor" text-anchor="end">0</text>`;
 
   const byName = {};
-  plan.roads.filter((r) => !r.ok && r.name).forEach((r) => { (byName[r.name] ||= { km: 0, decided: r.decided, geometry: r.geometry }).km += lineKm(r.geometry); });
+  plan.roads.filter((r) => !r.ok && r.name).forEach((r) => { (byName[r.name] ||= { km: 0, decided: r.decided, target: r.target_kmh, geometry: r.geometry }).km += lineKm(r.geometry); });
   const missing = document.getElementById("amb-missing");
   missing.replaceChildren();
   Object.entries(byName).sort((a, b) => b[1].km - a[1].km).slice(0, 10).forEach(([name, v]) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span class="dot" style="background:${v.decided ? "var(--violet)" : "var(--blue)"}"></span><span>${esc(name)}${v.decided ? `<div class="mini">${esc(v.decided)}</div>` : ""}</span><span class="kind num">${fmtKm(v.km)} km</span>`;
-    li.onclick = () => map.flyTo({ center: v.geometry[Math.floor(v.geometry.length / 2)], zoom: 16.5 });
+    li.innerHTML = `<span class="dot" style="background:${v.decided ? "var(--violet)" : "var(--blue)"}"></span><span>${esc(name)}${v.decided ? `<div class="mini">${esc(v.decided)}</div>` : ""}</span><span class="kind num">${v.target} km/t · ${fmtKm(v.km)} km</span>`;
+    li.onclick = () => showRoad(name);
     missing.appendChild(li);
   });
 }
