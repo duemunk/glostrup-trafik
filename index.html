@@ -273,7 +273,9 @@ function start(reviews, politik, areas, speedPlan) {
       }), { pixelRatio: RATIO });
     }
   }
-  map.addSource("fog", { type: "geojson", data: { type: "Feature", geometry: { type: "Polygon", coordinates: [world, ...areas.features.map((f) => f.geometry.coordinates[0])] } } });
+  const fogFor = (fc) => ({ type: "Feature", geometry: { type: "Polygon", coordinates: [world, ...fc.features.map((f) => f.geometry.coordinates[0])] } });
+  const speedAreas = { type: "FeatureCollection", features: [...areas.features, ...(speedPlan.areas?.features || [])] };
+  map.addSource("fog", { type: "geojson", data: fogFor(areas) });
   map.addSource("reviewed", { type: "geojson", data: areas });
   map.addSource("pins", { type: "geojson", data: pins });
   map.addSource("speed", { type: "geojson", data: { type: "FeatureCollection", features: speedPlan.roads.map((r) => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.geometry }, properties: { name: r.name, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler" } })) } });
@@ -405,6 +407,8 @@ function start(reviews, politik, areas, speedPlan) {
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
     map.setLayoutProperty("speed", "visibility", amb ? "visible" : "none");
+    map.getSource("fog").setData(fogFor(amb ? speedAreas : areas));
+    map.getSource("reviewed").setData(amb ? speedAreas : areas);
     if (amb) renderAmbition(speedPlan, politik, showRoad);
     select.value = mode;
     history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
@@ -419,7 +423,7 @@ function renderAmbition(plan, politik, showRoad) {
   const decidedKm = plan.roads.filter((r) => !r.ok && r.decided).reduce((s, r) => s + lineKm(r.geometry), 0);
   document.getElementById("amb-title").textContent = plan.title;
   document.getElementById("amb-pct").textContent = `${Math.round((100 * now.km_ok) / now.km_total)} %`;
-  document.getElementById("amb-km").textContent = `${fmtKm(now.km_ok)} af ${fmtKm(now.km_total)} km i Ejby · ${fmtKm(decidedKm)} km besluttet`;
+  document.getElementById("amb-km").textContent = `${fmtKm(now.km_ok)} af ${fmtKm(now.km_total)} km i ${["Ejby", ...(plan.areas?.features || []).map((f) => f.properties.name)].join(", ").replace(/, ([^,]*)$/, " og $1")} · ${fmtKm(decidedKm)} km besluttet`;
   document.getElementById("amb-target").innerHTML = `${esc(plan.target_text)} <a href="${esc(source?.links?.[0]?.[1])}" target="_blank" rel="noopener">${esc(source?.title || "")}</a>`;
   document.getElementById("amb-measure").textContent = plan.measure + (plan.note ? " " + plan.note : "");
 
