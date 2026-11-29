@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-  :root { --blue: #185fa5; --blue-text: #0c447c; --green: #3b6d11; --green-text: #27500a; --grey: #888780; --grey-text: #444441; --violet: #534ab7; --area-ok: #eaf3de; --chip-grey-bg: #f1efe8; --chip-violet-bg: #eeedfe; --chip-violet-text: #3c3489; --ctrl-bg: #fff; --ctrl-icon: none; --ctrl-attrib-bg: rgba(255, 255, 255, 0.5); --ctrl-fg: #333; --pico-font-size: 87.5%; --pico-spacing: 0.75rem; --pico-typography-spacing-vertical: 0.6rem; }
+  :root { --spd-no: #e24b4a; --spd-no-text: #a32d2d; --spd-pending: #ef9f27; --spd-pending-text: #854f0b; --blue: #185fa5; --blue-text: #0c447c; --green: #3b6d11; --green-text: #27500a; --grey: #888780; --grey-text: #444441; --violet: #534ab7; --area-ok: #eaf3de; --chip-grey-bg: #f1efe8; --chip-violet-bg: #eeedfe; --chip-violet-text: #3c3489; --ctrl-bg: #fff; --ctrl-icon: none; --ctrl-attrib-bg: rgba(255, 255, 255, 0.5); --ctrl-fg: #333; --pico-font-size: 87.5%; --pico-spacing: 0.75rem; --pico-typography-spacing-vertical: 0.6rem; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { display: grid; grid-template-columns: 1fr 360px; height: 100vh; margin: 0; background: var(--pico-background-color); }
@@ -23,7 +23,7 @@
   .chip.loest { background: transparent; color: var(--green-text); border: 1px solid var(--green); font-weight: 400; }
   .mini { color: var(--pico-muted-color); font-size: 0.8rem; } .src { font-style: italic; }
   #detail h2.sec { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 0.95rem; text-transform: none; letter-spacing: 0; }
-  .sec.mangler { color: var(--blue-text); } .sec.ukendt { color: var(--pico-muted-color); } .sec.ok { color: var(--green-text); }
+  .sec.mangler { color: var(--blue-text); } .sec.ukendt { color: var(--pico-muted-color); } .sec.ok { color: var(--green-text); } .sec.nej { color: var(--spd-no-text); } .sec.pending { color: var(--spd-pending-text); }
   .ico { width: 1em; height: 1em; flex: none; }
   .items { margin: 0; padding: 0; font-size: 0.9rem; } .items li { list-style: none; margin: 0; padding: 8px 0; border-top: 1px solid var(--pico-muted-border-color); }
   .ck { font-weight: 500; } .items details { margin: 4px 0 0; padding: 0; border: none; } .items summary { font-size: 0.8rem; color: var(--pico-muted-color); }
@@ -42,6 +42,10 @@
   .bar { width: 18px; height: 5px; display: inline-block; border-radius: 2px; }
   ol { list-style: none; margin: 0; padding: 0; }
   .rows li { list-style: none; display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; padding: 6px; margin: 0 -6px; cursor: pointer; border-radius: var(--pico-border-radius); font-size: 0.9rem; }
+  .areas li { grid-template-columns: 12px 1fr auto; }
+  .areas li.sel { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .pbar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 4px; background: color-mix(in srgb, var(--spd-no) 35%, transparent); }
+  .pbar i { display: block; height: 100%; } .pbar .ok { background: var(--green); } .pbar .pend { background: repeating-linear-gradient(90deg, var(--spd-pending) 0 4px, transparent 4px 6px); }
   .rows li:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .kind { color: var(--pico-muted-color); font-size: 0.75rem; text-align: right; }
   .big { font-size: 1.8rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -54,8 +58,8 @@
   .maplibregl-ctrl button { width: 29px; height: 29px; padding: 0; margin: 0; border-radius: 0; background-color: var(--ctrl-bg); }
   .maplibregl-ctrl-group { background: var(--ctrl-bg); } .maplibregl-ctrl-icon { filter: var(--ctrl-icon); }
   .maplibregl-ctrl.maplibregl-ctrl-attrib, .maplibregl-ctrl-scale { background-color: var(--ctrl-attrib-bg); color: var(--ctrl-fg); border-color: var(--ctrl-fg); } .maplibregl-ctrl-attrib a { color: var(--ctrl-fg); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #85b7eb; --blue-text: #b5d4f4; --green: #97c459; --green-text: #c0dd97; --grey: #b4b2a9; --grey-text: #d3d1c7; --violet: #afa9ec; --area-ok: #2b3a1f; --chip-grey-bg: #3a3a38; --chip-violet-bg: #2f2b55; --chip-violet-text: #cecbf6; --ctrl-bg: #2a2a2c; --ctrl-icon: invert(1); --ctrl-attrib-bg: rgba(28, 28, 30, 0.7); --ctrl-fg: #e8e8e8; } }
-  :root[data-theme="dark"] { --blue: #85b7eb; --blue-text: #b5d4f4; --green: #97c459; --green-text: #c0dd97; --grey: #b4b2a9; --grey-text: #d3d1c7; --violet: #afa9ec; --area-ok: #2b3a1f; --chip-grey-bg: #3a3a38; --chip-violet-bg: #2f2b55; --chip-violet-text: #cecbf6; --ctrl-bg: #2a2a2c; --ctrl-icon: invert(1); --ctrl-attrib-bg: rgba(28, 28, 30, 0.7); --ctrl-fg: #e8e8e8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --spd-no: #f09595; --spd-no-text: #f7c1c1; --spd-pending: #fac775; --spd-pending-text: #fac775; --blue: #85b7eb; --blue-text: #b5d4f4; --green: #97c459; --green-text: #c0dd97; --grey: #b4b2a9; --grey-text: #d3d1c7; --violet: #afa9ec; --area-ok: #2b3a1f; --chip-grey-bg: #3a3a38; --chip-violet-bg: #2f2b55; --chip-violet-text: #cecbf6; --ctrl-bg: #2a2a2c; --ctrl-icon: invert(1); --ctrl-attrib-bg: rgba(28, 28, 30, 0.7); --ctrl-fg: #e8e8e8; } }
+  :root[data-theme="dark"] { --spd-no: #f09595; --spd-no-text: #f7c1c1; --spd-pending: #fac775; --spd-pending-text: #fac775; --blue: #85b7eb; --blue-text: #b5d4f4; --green: #97c459; --green-text: #c0dd97; --grey: #b4b2a9; --grey-text: #d3d1c7; --violet: #afa9ec; --area-ok: #2b3a1f; --chip-grey-bg: #3a3a38; --chip-violet-bg: #2f2b55; --chip-violet-text: #cecbf6; --ctrl-bg: #2a2a2c; --ctrl-icon: invert(1); --ctrl-attrib-bg: rgba(28, 28, 30, 0.7); --ctrl-fg: #e8e8e8; }
   [hidden] { display: none !important; }
   @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 65vh auto; height: auto; } #mapwrap { height: 65vh; border-right: none; border-bottom: 1px solid var(--pico-muted-border-color); } }
 </style>
@@ -104,34 +108,37 @@
       <svg id="amb-chart" viewBox="0 0 320 150" width="100%" role="img" aria-label="Km vej med planens hastighed over tid"></svg>
       <p class="mini" id="amb-measure"></p>
     </section>
+    <section id="amb-areas-sec" hidden>
+      <h2>Trafiksaneringsområder</h2>
+      <ol id="amb-areas" class="rows areas"></ol>
+    </section>
     <section>
-      <h2>Endnu ikke planens hastighed</h2>
+      <h2 id="amb-missing-title">Endnu ikke planens hastighed</h2>
       <ol id="amb-missing" class="rows"></ol>
     </section>
     <section>
       <div class="filters">
         <span class="filters"><span class="bar" style="background:var(--green)"></span>Opfylder planen</span>
-        <span class="filters"><span class="bar" style="background:var(--violet)"></span>Besluttet</span>
-        <span class="filters"><span class="bar" style="background:var(--blue)"></span>Endnu ikke 30 eller 40 km/t</span>
+        <span class="filters"><span class="bar" style="background:repeating-linear-gradient(90deg,var(--spd-pending) 0 5px,transparent 5px 8px)"></span>Besluttet</span>
+        <span class="filters"><span class="bar" style="background:var(--spd-no)"></span>Endnu ikke 30 eller 40 km/t</span>
       </div>
     </section>
   </div>
 
   <section class="tb">
     <table>
-      <tr><td>Af</td><td>Tobias Due Munk, medlem af skolebestyrelsen for Nordvang- og Ejbyskolen</td></tr>
       <tr><td>Status</td><td>Privat sammenstilling af offentlige data; ikke en myndighedsvurdering</td></tr>
       <tr><td>Grundlag</td><td>OpenStreetMap, Vejdirektoratets vejregler, Åben Dagsorden</td></tr>
-      <tr><td>Omfang</td><td>Kun Ejby er gennemgået; resten af kommunen er skraveret. OpenStreetMap antages at være korrekt, og siden tjekker selv om OSM er ændret siden gennemgangen.</td></tr>
+      <tr><td>Omfang</td><td>Vejregler: kun Ejby er gennemgået; resten af kommunen er skraveret. Hastighedsplan: hele kommunen. OpenStreetMap antages at være korrekt, og siden tjekker selv om OSM er ændret siden gennemgangen.</td></tr>
     </table>
   </section>
 </aside>
 <script>
 const INK = "#1f1f1f", GREY = "#9b9b9b", BUILDING = "#b8b8b8";
 const PALETTE = {
-  light: { mangler: "#185FA5", ok: "#3B6D11", ukendt: "#888780", besluttet: "#534ab7", text: { mangler: "#0C447C", ok: "#27500A", ukendt: "#444441" }, pill: "#fff", halo: "#fff", glyph: "#fff",
+  light: { mangler: "#185FA5", ok: "#3B6D11", ukendt: "#888780", besluttet: "#534ab7", spdNo: "#E24B4A", spdPending: "#EF9F27", text: { mangler: "#0C447C", ok: "#27500A", ukendt: "#444441" }, pill: "#fff", halo: "#fff", glyph: "#fff",
     bg: "#fff", road: "#fff", casing: INK, path: "#fff", pathCasing: GREY, building: "#efefef", buildingLine: BUILDING, water: "#eef1f3", waterLine: GREY, rail: INK, fog: "#fff", ink: INK, roadLabel: "#6b6b6b" },
-  dark: { mangler: "#85B7EB", ok: "#97C459", ukendt: "#B4B2A9", besluttet: "#AFA9EC", text: { mangler: "#B5D4F4", ok: "#C0DD97", ukendt: "#D3D1C7" }, pill: "#2a2a2c", halo: "#1c1c1e", glyph: "#1c1c1e",
+  dark: { mangler: "#85B7EB", ok: "#97C459", ukendt: "#B4B2A9", besluttet: "#AFA9EC", spdNo: "#F09595", spdPending: "#FAC775", text: { mangler: "#B5D4F4", ok: "#C0DD97", ukendt: "#D3D1C7" }, pill: "#2a2a2c", halo: "#1c1c1e", glyph: "#1c1c1e",
     bg: "#2a2a2c", road: "#3a3a3c", casing: "#b8b8b8", path: "#2a2a2c", pathCasing: "#6b6b6b", building: "#333335", buildingLine: "#555555", water: "#1f2a33", waterLine: "#555555", rail: "#b8b8b8", fog: "#1c1c1e", ink: "#e8e8e8", roadLabel: "#e8e8e8" },
 };
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
@@ -222,7 +229,9 @@ function applyTheme() {
   paint("building", "fill-color", p.building); paint("building", "fill-outline-color", p.buildingLine);
   paint("road-label", "text-color", p.roadLabel); paint("road-label", "text-halo-color", p.halo);
   paint("place-label", "text-color", p.ink); paint("place-label", "text-halo-color", p.halo);
-  paint("speed", "line-color", ["match", ["get", "state"], "ok", p.ok, "besluttet", p.besluttet, p.mangler]);
+  paint("speed", "line-color", ["match", ["get", "state"], "ok", p.ok, p.spdNo]);
+  paint("speed-decided", "line-color", p.spdPending);
+  paint("ts-label", "text-color", p.ink); paint("ts-label", "text-halo-color", p.halo);
   paint("fog", "fill-color", p.fog); paint("fog-hatch", "fill-pattern", `fog-hatch-${theme}`);
   paint("reviewed-edge", "line-color", p.ink); paint("reviewed-label", "text-color", p.ink); paint("reviewed-label", "text-halo-color", p.halo);
   paint("pins-flag", "circle-color", p.pill); paint("pins-flag", "circle-stroke-color", p.ok);
@@ -274,12 +283,28 @@ function start(reviews, politik, areas, speedPlan) {
     }
   }
   const fogFor = (fc) => ({ type: "Feature", geometry: { type: "Polygon", coordinates: [world, ...fc.features.map((f) => f.geometry.coordinates[0])] } });
-  const speedAreas = { type: "FeatureCollection", features: [...areas.features, ...(speedPlan.areas?.features || [])] };
+  const speedAreas = speedPlan.scope ? speedPlan.areas : { type: "FeatureCollection", features: [...areas.features, ...(speedPlan.areas?.features || [])] };
   map.addSource("fog", { type: "geojson", data: fogFor(areas) });
   map.addSource("reviewed", { type: "geojson", data: areas });
   map.addSource("pins", { type: "geojson", data: pins });
   map.addSource("speed", { type: "geojson", data: { type: "FeatureCollection", features: speedPlan.roads.map((r) => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.geometry }, properties: { name: r.name, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler" } })) } });
-  map.addLayer({ id: "speed", type: "line", source: "speed", layout: { visibility: "none", "line-cap": "round" }, paint: { "line-width": metres(5) , "line-opacity": 0.85 } });
+  const zones = speedPlan.zones || { type: "FeatureCollection", features: [] };
+  const areaStats = {};
+  speedPlan.roads.forEach((r) => {
+    if (!r.area) return;
+    const st = (areaStats[r.area] ||= { km: 0, ok: 0, pending: 0 });
+    const km = lineKm(r.geometry);
+    st.km += km;
+    if (r.ok) st.ok += km; else if (r.decided) st.pending += km;
+  });
+  zones.features.forEach((f, i) => { f.id = i; const st = areaStats[f.properties.name]; f.properties.pct = st && st.km ? st.ok / st.km : -1; });
+  const pctColor = ["case", ["<", ["get", "pct"], 0], "#888780", ["interpolate", ["linear"], ["get", "pct"], 0, "#E24B4A", 0.5, "#EF9F27", 1, "#639922"]];
+  map.addSource("ts", { type: "geojson", data: zones });
+  map.addLayer({ id: "ts-fill", type: "fill", source: "ts", layout: { visibility: "none" }, paint: { "fill-color": pctColor, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 0.32, 0.16] } });
+  map.addLayer({ id: "ts-line", type: "line", source: "ts", layout: { visibility: "none" }, paint: { "line-color": pctColor, "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3, 1] } });
+  map.addLayer({ id: "speed", type: "line", source: "speed", filter: ["!=", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "round" }, paint: { "line-width": metres(5) , "line-opacity": 0.85 } });
+  map.addLayer({ id: "speed-decided", type: "line", source: "speed", filter: ["==", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "butt" }, paint: { "line-width": metres(5), "line-opacity": 0.9, "line-dasharray": [1.5, 1] } });
+  if (!LOCAL) map.addLayer({ id: "ts-label", type: "symbol", source: "ts", maxzoom: 15, layout: { visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } });
   map.addLayer({ id: "fog", type: "fill", source: "fog", paint: { "fill-color": "#fff", "fill-opacity": 0.72 } });
   map.addLayer({ id: "fog-hatch", type: "fill", source: "fog", paint: { "fill-pattern": `fog-hatch-${theme}` } });
   map.addLayer({ id: "reviewed-edge", type: "line", source: "reviewed", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [4, 3] } });
@@ -295,10 +320,12 @@ function start(reviews, politik, areas, speedPlan) {
   map.on("click", (ev) => {
     const hit = map.queryRenderedFeatures(ev.point, { layers: pinLayers })[0];
     if (hit) return show(byId[hit.properties.id]);
-    const road = map.getLayoutProperty("speed", "visibility") === "visible" && map.queryRenderedFeatures(ev.point, { layers: ["speed"] })[0];
-    if (road) showRoad(road.properties.name);
+    const road = map.getLayoutProperty("speed", "visibility") === "visible" && map.queryRenderedFeatures(ev.point, { layers: ["speed", "speed-decided"] })[0];
+    if (road) return showRoad(road.properties.name);
+    const zone = map.getLayoutProperty("speed", "visibility") === "visible" && map.queryRenderedFeatures(ev.point, { layers: ["ts-fill"] })[0];
+    if (zone) selectArea(zone.properties.name, false);
   });
-  for (const layer of [...pinLayers, "speed"]) {
+  for (const layer of [...pinLayers, "speed", "speed-decided", "ts-fill"]) {
     map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
   }
@@ -374,7 +401,7 @@ function start(reviews, politik, areas, speedPlan) {
       <button class="close secondary outline" onclick="document.getElementById('detail').hidden = true">Luk ✕</button>
       <h1>${esc(name)}</h1>
       <p class="sub num">Vej · ${fmtKm(totalKm)} km</p>
-      <h2 class="sec ${allOk ? "ok" : "mangler"}">${svgIcon(allOk ? "ok" : "mangler")}<span>${allOk ? "Opfylder planen" : "Endnu ikke planens hastighed"}</span></h2>
+      <h2 class="sec ${allOk ? "ok" : decidedText ? "pending" : "nej"}">${svgIcon(allOk ? "ok" : "mangler")}<span>${allOk ? "Opfylder planen" : "Endnu ikke planens hastighed"}</span></h2>
       <ul class="items">
         <li><div class="ck">Skiltet</div><div class="mini">${esc(signed)}</div></li>
         <li><div class="ck">Planen</div><div class="mini">${esc(planned)} · Hastighedsplan 2024, kort s. 31</div></li>
@@ -386,6 +413,37 @@ function start(reviews, politik, areas, speedPlan) {
     if (review) detail.querySelector("#to-review").onclick = (ev) => { ev.preventDefault(); setMode("vejregler"); show(review); };
     detail.hidden = false;
     detail.scrollTop = 0;
+  }
+
+  let selectedArea = null;
+  const pctCss = (pct) => (pct < 0 ? "var(--grey)" : `color-mix(in srgb, ${pct < 0.5 ? `var(--spd-pending) ${Math.round(pct * 200)}%, var(--spd-no)` : `var(--green) ${Math.round((pct - 0.5) * 200)}%, var(--spd-pending)`})`);
+  function renderAreas() {
+    const ol = document.getElementById("amb-areas");
+    document.getElementById("amb-areas-sec").hidden = !zones.features.length;
+    ol.replaceChildren();
+    [...new Set(zones.features.map((f) => f.properties.name))].map((name) => [name, areaStats[name] || { km: 0, ok: 0, pending: 0 }])
+      .sort((a, b) => (b[1].km ? b[1].ok / b[1].km : -1) - (a[1].km ? a[1].ok / a[1].km : -1)).forEach(([name, st]) => {
+        const pct = st.km ? st.ok / st.km : -1;
+        const li = document.createElement("li");
+        li.dataset.area = name;
+        li.classList.toggle("sel", name === selectedArea);
+        li.innerHTML = `<span class="dot" style="background:${pctCss(pct)}"></span><span>${esc(name)}${st.km ? `<div class="pbar"><i class="ok" style="width:${(100 * st.ok) / st.km}%"></i><i class="pend" style="width:${(100 * st.pending) / st.km}%"></i></div>` : ""}</span><span class="kind num">${st.km ? `${Math.round(100 * pct)} % · ${fmtKm(st.km)} km` : "ingen veje"}</span>`;
+        li.onclick = () => selectArea(name, true);
+        ol.appendChild(li);
+      });
+  }
+  function selectArea(name, fit) {
+    selectedArea = selectedArea === name && !fit ? null : name;
+    zones.features.forEach((f) => map.setFeatureState({ source: "ts", id: f.id }, { sel: f.properties.name === selectedArea }));
+    renderAmbition(speedPlan, politik, showRoad, selectedArea);
+    renderAreas();
+    const li = document.querySelector(`#amb-areas li[data-area="${CSS.escape(name)}"]`);
+    if (li && selectedArea) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (fit && selectedArea) {
+      const b = new maplibregl.LngLatBounds();
+      zones.features.filter((f) => f.properties.name === name).forEach((f) => f.geometry.coordinates[0].forEach((c) => b.extend(c)));
+      map.fitBounds(b, { padding: 40 });
+    }
   }
 
   const loadStatus = () => fetch("data/osm-status.json").then((r) => (r.ok ? r.json() : { results: {} })).then((st) => st.results || {});
@@ -406,10 +464,10 @@ function start(reviews, politik, areas, speedPlan) {
     document.getElementById("panel-ambition").hidden = !amb;
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
-    map.setLayoutProperty("speed", "visibility", amb ? "visible" : "none");
+    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "visible" : "none"));
     map.getSource("fog").setData(fogFor(amb ? speedAreas : areas));
     map.getSource("reviewed").setData(amb ? speedAreas : areas);
-    if (amb) renderAmbition(speedPlan, politik, showRoad);
+    if (amb) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
     select.value = mode;
     history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
   };
@@ -417,13 +475,13 @@ function start(reviews, politik, areas, speedPlan) {
   setMode(location.hash.slice(1) === "hastighedsplan-2024" ? "hastighedsplan-2024" : "vejregler");
 }
 
-function renderAmbition(plan, politik, showRoad) {
+function renderAmbition(plan, politik, showRoad, area) {
   const source = politik.ambitions.find((a) => a.id === plan.source_ambition);
   const now = plan.series[plan.series.length - 1];
   const decidedKm = plan.roads.filter((r) => !r.ok && r.decided).reduce((s, r) => s + lineKm(r.geometry), 0);
   document.getElementById("amb-title").textContent = plan.title;
   document.getElementById("amb-pct").textContent = `${Math.round((100 * now.km_ok) / now.km_total)} %`;
-  document.getElementById("amb-km").textContent = `${fmtKm(now.km_ok)} af ${fmtKm(now.km_total)} km i ${["Ejby", ...(plan.areas?.features || []).map((f) => f.properties.name)].join(", ").replace(/, ([^,]*)$/, " og $1")} · ${fmtKm(decidedKm)} km besluttet`;
+  document.getElementById("amb-km").textContent = `${fmtKm(now.km_ok)} af ${fmtKm(now.km_total)} km i ${esc(plan.scope || [...new Set(["Ejby", ...(plan.areas?.features || []).map((f) => f.properties.name)])].join(", ").replace(/, ([^,]*)$/, " og $1"))} · ${fmtKm(decidedKm)} km besluttet`;
   document.getElementById("amb-target").innerHTML = `${esc(plan.target_text)} <a href="${esc(source?.links?.[0]?.[1])}" target="_blank" rel="noopener">${esc(source?.title || "")}</a>`;
   document.getElementById("amb-measure").textContent = plan.measure + (plan.note ? " " + plan.note : "");
 
@@ -443,17 +501,18 @@ function renderAmbition(plan, politik, showRoad) {
     <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" style="stroke:var(--pico-muted-border-color)" stroke-width="0.8"/>
     <path d="M${pts.join(" L")} L${lastX},${H - B} L${L},${H - B} Z" style="fill:var(--area-ok)"/>
     <path d="M${pts.join(" L")}" fill="none" style="stroke:var(--green)" stroke-width="2"/>
-    <rect x="${lastX - 5}" y="${y(now.km_ok + decidedKm)}" width="10" height="${Math.max(1, y(now.km_ok) - y(now.km_ok + decidedKm))}" style="fill:var(--violet)"/>
+    <rect x="${lastX - 5}" y="${y(now.km_ok + decidedKm)}" width="10" height="${Math.max(1, y(now.km_ok) - y(now.km_ok + decidedKm))}" style="fill:var(--spd-pending)"/>
     ${plan.series.map((s, i) => `<text x="${x(years[i])}" y="${H - 8}" font-size="9" fill="currentColor" text-anchor="middle">${s.date === "nu" ? "nu" : s.date.slice(0, 4)}</text>`).join("")}
     <text x="${L - 4}" y="${y(0) + 3}" font-size="9" fill="currentColor" text-anchor="end">0</text>`;
 
   const byName = {};
-  plan.roads.filter((r) => !r.ok && r.name).forEach((r) => { (byName[r.name] ||= { km: 0, decided: r.decided, target: r.target_kmh, geometry: r.geometry }).km += lineKm(r.geometry); });
+  document.getElementById("amb-missing-title").textContent = area ? `Endnu ikke planens hastighed · ${area}` : "Endnu ikke planens hastighed";
+  plan.roads.filter((r) => !r.ok && r.name && (!area || r.area === area)).forEach((r) => { (byName[r.name] ||= { km: 0, decided: r.decided, target: r.target_kmh, geometry: r.geometry }).km += lineKm(r.geometry); });
   const missing = document.getElementById("amb-missing");
   missing.replaceChildren();
   Object.entries(byName).sort((a, b) => b[1].km - a[1].km).slice(0, 10).forEach(([name, v]) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span class="dot" style="background:${v.decided ? "var(--violet)" : "var(--blue)"}"></span><span>${esc(name)}${v.decided ? `<div class="mini">${esc(v.decided)}</div>` : ""}</span><span class="kind num">${v.target} km/t · ${fmtKm(v.km)} km</span>`;
+    li.innerHTML = `<span class="dot" style="background:${v.decided ? "var(--spd-pending)" : "var(--spd-no)"}"></span><span>${esc(name)}${v.decided ? `<div class="mini">${esc(v.decided)}</div>` : ""}</span><span class="kind num">${v.target} km/t · ${fmtKm(v.km)} km</span>`;
     li.onclick = () => showRoad(name);
     missing.appendChild(li);
   });
