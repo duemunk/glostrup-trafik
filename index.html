@@ -322,8 +322,8 @@ function start(reviews, politik, areas, speedPlan) {
   map.addSource("ts", { type: "geojson", data: zones });
   map.addLayer({ id: "ts-fill", type: "fill", source: "ts", layout: { visibility: "none" }, paint: { "fill-color": pctColor, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 0.2, 0.1] } }, map.getLayer("rail") ? "rail" : undefined);
   map.addLayer({ id: "ts-line", type: "line", source: "ts", layout: { visibility: "none" }, paint: { "line-color": pctColor, "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3, 1] } });
-  map.addLayer({ id: "speed", type: "line", source: "speed", filter: ["!=", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "round" }, paint: { "line-width": metres(5) , "line-opacity": 0.85 } });
-  map.addLayer({ id: "speed-decided", type: "line", source: "speed", filter: ["==", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "butt" }, paint: { "line-width": metres(5), "line-opacity": 0.9, "line-dasharray": [1.5, 1] } });
+  map.addLayer({ id: "speed", type: "line", source: "speed", filter: ["!=", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "round" }, paint: { "line-width": metres(3.5), "line-opacity": 0.85 } });
+  map.addLayer({ id: "speed-decided", type: "line", source: "speed", filter: ["==", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "butt" }, paint: { "line-width": metres(3.5), "line-opacity": 0.9, "line-dasharray": [1.5, 1] } });
   if (!LOCAL) map.addLayer({ id: "ts-label", type: "symbol", source: "ts", maxzoom: 15, layout: { visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } });
   map.addLayer({ id: "fog", type: "fill", source: "fog", paint: { "fill-color": "#fff", "fill-opacity": 0.72 } });
   map.addLayer({ id: "fog-hatch", type: "fill", source: "fog", paint: { "fill-pattern": `fog-hatch-${theme}` } });
