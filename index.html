@@ -96,6 +96,7 @@
     <select id="mode">
       <option value="vejregler">Vejregler: veje og kryds i Ejby</option>
       <option value="hastighedsplan-2024">Hastighedsplan: 30 og 40 km/t</option>
+      <option value="cykel">Cykelinfrastruktur</option>
     </select>
   </section>
 
@@ -142,6 +143,23 @@
         <span class="filters"><span class="bar" style="background:repeating-linear-gradient(90deg,var(--spd-pending) 0 5px,transparent 5px 8px)"></span>Besluttet</span>
         <span class="filters"><span class="bar" style="background:var(--spd-no)"></span>Endnu ikke 30 eller 40 km/t</span>
       </div>
+    </section>
+  </div>
+
+  <div id="panel-cykel" hidden>
+    <section>
+      <h2>Cykelinfrastruktur</h2>
+      <p class="sub">Fra OpenStreetMap. Hovedveje uden cykeltags i OSM vises som uden cykelanlæg.</p>
+      <p class="mini num" id="bike-fetched"></p>
+    </section>
+    <section>
+      <ol id="bike-legend" class="rows"></ol>
+    </section>
+    <section>
+      <h2>Manglende forbindelser</h2>
+      <p class="sub">Korteste vejstykke uden cykelanlæg mellem to dele af nettet, op til 300 m. Ordnet efter km cykelanlæg der kobles på pr. meter.</p>
+      <ol id="bike-gaps" class="rows"></ol>
+      <p class="mini">Metode: Vybornova m.fl., <a href="https://doi.org/10.1111/gean.12351" target="_blank" rel="noopener">Automated detection of missing links in bicycle networks</a> (2022).</p>
     </section>
   </div>
 
@@ -477,22 +495,54 @@ function start(reviews, politik, areas, speedPlan) {
     renderList();
   }).catch(() => {});
 
+  const BIKE_MAIN = "#1f6fd1", BIKE_ISLAND = "#e08a00", BIKE_NONE = "#d64545", BIKE_GAP = "#c2188f";
+  const BIKE_LAYERS = ["bike-none", "bike", "bike-gap", "bike-gap-label"];
+  let bikeLoaded = null;
+  const loadBike = () => (bikeLoaded ||= load("data/cykel/infrastruktur.json").then((b) => {
+    const line = (g, properties) => ({ type: "Feature", geometry: { type: "LineString", coordinates: g }, properties });
+    map.addSource("bike", { type: "geojson", data: { type: "FeatureCollection", features: b.features.map((f) => line(f.g, { c: f.c, n: f.n, i: f.i || 0 })) } });
+    map.addSource("bike-gap", { type: "geojson", data: { type: "FeatureCollection", features: b.gaps.map((g) => line(g.g, { rank: g.rank, m: g.m })) } });
+    const before = map.getLayer("road-label") ? "road-label" : undefined;
+    map.addLayer({ id: "bike-none", type: "line", source: "bike", filter: ["==", ["get", "c"], "ingen"], layout: { "line-cap": "round" }, paint: { "line-color": BIKE_NONE, "line-width": metres(3), "line-opacity": 0.8 } }, before);
+    map.addLayer({ id: "bike", type: "line", source: "bike", filter: ["!=", ["get", "c"], "ingen"], layout: { "line-cap": "round" }, paint: { "line-color": ["case", ["==", ["get", "i"], 1], BIKE_MAIN, BIKE_ISLAND], "line-width": metres(4), "line-opacity": 0.95 } }, before);
+    map.addLayer({ id: "bike-gap", type: "line", source: "bike-gap", layout: { "line-cap": "butt" }, paint: { "line-color": BIKE_GAP, "line-width": 4, "line-dasharray": [1.2, 0.8] } });
+    if (!LOCAL) map.addLayer({ id: "bike-gap-label", type: "symbol", source: "bike-gap", layout: { "symbol-placement": "line-center", "text-field": ["to-string", ["get", "rank"]], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": BIKE_GAP, "text-halo-color": "#fff", "text-halo-width": 2.5 } });
+    const infraKm = b.islands.reduce((t, i) => t + i.km, 0), main = b.islands[0];
+    const km = (v) => v.toLocaleString("da-DK", { maximumFractionDigits: 1 });
+    document.getElementById("bike-fetched").textContent = `OSM hentet ${fmtDate(b.fetched)}`;
+    document.getElementById("bike-legend").innerHTML = [
+      [BIKE_MAIN, "Største sammenhængende net", `${km(main.km)} km · ${Math.round((100 * main.km) / infraKm)} %`],
+      [BIKE_ISLAND, `Øer uden forbindelse (${b.islands.length - 1})`, `${km(infraKm - main.km)} km`],
+      [BIKE_NONE, "Hovedvej uden cykelanlæg i OSM", `${km(b.km_by_class.ingen || 0)} km`],
+    ].map(([c, label, v]) => `<li><span class="bar" style="background:${c}"></span> ${label} <span class="num">${v}</span></li>`).join("");
+    document.getElementById("bike-gaps").innerHTML = b.gaps.map((g) => `<li data-rank="${g.rank}" tabindex="0" style="grid-template-columns:20px 1fr auto"><span class="num" style="color:${BIKE_GAP};font-weight:700">${g.rank}</span><span>Forbinder <span class="num">${km(g.gain_km)}</span> km cykelanlæg</span><span class="num">${g.m} m</span></li>`).join("");
+    document.getElementById("bike-gaps").onclick = (e) => {
+      const a = e.target.closest("li[data-rank]"); if (!a) return;
+      const g = b.gaps[Number(a.dataset.rank) - 1];
+      const xs = g.g.map((c) => c[0]), ys = g.g.map((c) => c[1]);
+      map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 120, maxZoom: 17 });
+    };
+  }));
   const select = document.getElementById("mode");
   const setMode = (mode) => {
+    const bike = mode === "cykel";
+    document.getElementById("panel-cykel").hidden = !bike;
+    if (bike) loadBike().then(() => BIKE_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible")));
+    else BIKE_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
     const amb = mode !== "vejregler";
     document.getElementById("panel-vejregler").hidden = amb;
-    document.getElementById("panel-ambition").hidden = !amb;
+    document.getElementById("panel-ambition").hidden = !amb || bike;
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
-    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "visible" : "none"));
+    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb && !bike ? "visible" : "none"));
     map.getSource("fog").setData(fogFor(amb ? speedAreas : areas));
     map.getSource("reviewed").setData(amb ? speedAreas : areas);
-    if (amb) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
+    if (amb && !bike) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
     select.value = mode;
     history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
   };
   select.addEventListener("change", () => setMode(select.value));
-  setMode(location.hash.slice(1) === "hastighedsplan-2024" ? "hastighedsplan-2024" : "vejregler");
+  setMode(["hastighedsplan-2024", "cykel"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "vejregler");
 }
 
 function renderAmbition(plan, politik, showRoad, area) {
