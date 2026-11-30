@@ -3,6 +3,7 @@ import heapq
 import json
 import math
 import pathlib
+import sys
 import urllib.parse
 import urllib.request
 
@@ -16,13 +17,26 @@ JUNCTION_GAP_IN_M = 30
 MAX_GAP_IN_M = 300
 MIN_ISLAND_IN_KM = 0.2
 GAP_COUNT = 15
+SHORT_RESIDENTIAL_IN_M = 100
 QUERY = f"""[out:json][timeout:90];
 way["highway"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
 out body geom;"""
 ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
+CACHE = REPO / "tools" / ".cache" / "overpass-highways.json"
+
+
 def get_elements():
+    if "--cached" in sys.argv and CACHE.exists():
+        return json.loads(CACHE.read_text())
+    elements = request_elements()
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(elements))
+    return elements
+
+
+def request_elements():
     data = urllib.parse.urlencode({"data": QUERY}).encode()
     errors = []
     for endpoint in ENDPOINTS:
@@ -84,6 +98,17 @@ def find(parent, x):
 
 def union(parent, a, b):
     parent[find(parent, a)] = find(parent, b)
+
+
+def is_quiet_connector(tags, coords):
+    highway = tags.get("highway")
+    if tags.get("bicycle") == "no" or tags.get("access") in {"private", "no"}:
+        return False
+    if highway == "living_street" or tags.get("service") == "emergency_access":
+        return True
+    if highway in {"path", "footway", "pedestrian", "track"} and tags.get("bicycle") in {"yes", "permissive"}:
+        return True
+    return highway == "residential" and length_in_m(coords) <= SHORT_RESIDENTIAL_IN_M
 
 
 def build_graph(elements):
@@ -162,7 +187,12 @@ def main():
         coords = [[p["lon"], p["lat"]] for p in element["geometry"]]
         ways.append({"c": bike_class, "coords": coords, "id": element["id"], "n": tags.get("name", ""), "nodes": element["nodes"]})
     infra_ways = [w for w in ways if w["c"] in INFRA]
-    island_by_node = assign_islands(infra_ways, edges_by_node)
+    connector_ways = [
+        {"nodes": e["nodes"]}
+        for e in elements
+        if "geometry" in e and is_quiet_connector(e.get("tags", {}), [[p["lon"], p["lat"]] for p in e["geometry"]])
+    ]
+    island_by_node = assign_islands(infra_ways + connector_ways, edges_by_node)
 
     km_by_island = {}
     for way in infra_ways:
@@ -181,7 +211,7 @@ def main():
             continue
         reached = find_paths_to_other_islands(nodes_by_island[island], island_by_node, island, edges_by_node, MAX_GAP_IN_M)
         for other, (d, path) in reached.items():
-            if km_by_island[other] < MIN_ISLAND_IN_KM:
+            if km_by_island.get(other, 0.0) < MIN_ISLAND_IN_KM:
                 continue
             pair = tuple(sorted((number_by_island[island], number_by_island[other])))
             if pair not in best_by_pair or d < best_by_pair[pair][0]:
