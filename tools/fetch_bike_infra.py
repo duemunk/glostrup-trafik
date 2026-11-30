@@ -21,6 +21,7 @@ SHORT_RESIDENTIAL_IN_M = 100
 QUERY = f"""[out:json][timeout:90];
 way["highway"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
 out body geom;"""
+MAX_DATA_AGE = datetime.timedelta(minutes=30)
 ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
@@ -46,7 +47,13 @@ def request_elements():
         except OSError as error:
             errors.append(f"{endpoint}: {error}")
         else:
-            return json.load(response)["elements"]
+            payload = json.load(response)
+            base = payload.get("osm3s", {}).get("timestamp_osm_base", "")
+            age = datetime.datetime.now(datetime.UTC) - datetime.datetime.fromisoformat(base.replace("Z", "+00:00"))
+            if age <= MAX_DATA_AGE:
+                print(f"{endpoint}: OSM data from {base}")
+                return payload["elements"]
+            errors.append(f"{endpoint}: data from {base} is {age} old")
     raise SystemExit("\n".join(errors))
 
 
@@ -79,6 +86,27 @@ def classify(tags):
     return None
 
 
+PLAN = REPO / "data" / "ambitioner" / "hastighedsplan-2024.json"
+
+
+def get_municipality_ring():
+    plan = json.loads(PLAN.read_text())
+    return plan["areas"]["features"][0]["geometry"]["coordinates"][0]
+
+
+def is_inside(point, ring):
+    x, y = point
+    inside = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            inside = not inside
+    return inside
+
+
+def is_way_inside(coords, ring):
+    return any(is_inside(c, ring) for c in coords)
+
+
 def distance_in_m(a, b):
     dx = math.radians(b[0] - a[0]) * math.cos(math.radians((a[1] + b[1]) / 2))
     dy = math.radians(b[1] - a[1])
@@ -105,6 +133,8 @@ def is_quiet_connector(tags, coords):
     if tags.get("bicycle") == "no" or tags.get("access") in {"private", "no"}:
         return False
     if highway == "living_street" or tags.get("service") == "emergency_access":
+        return True
+    if highway == "service" and tags.get("service") in {None, "alley"}:
         return True
     if highway in {"path", "footway", "pedestrian", "track"} and tags.get("bicycle") in {"yes", "permissive"}:
         return True
@@ -177,6 +207,7 @@ def assign_islands(infra_ways, edges_by_node):
 
 def main():
     elements = get_elements()
+    ring = get_municipality_ring()
     coord_by_node, edges_by_node = build_graph(elements)
     ways = []
     for element in elements:
@@ -198,6 +229,8 @@ def main():
     for way in infra_ways:
         island = island_by_node[way["nodes"][0]]
         way["island"] = island
+        if not is_way_inside(way["coords"], ring):
+            continue
         km_by_island[island] = km_by_island.get(island, 0.0) + length_in_m(way["coords"]) / 1000
     ranked = sorted(km_by_island, key=lambda i: -km_by_island[i])
     number_by_island = {island: number for number, island in enumerate(ranked, start=1)}
@@ -206,12 +239,15 @@ def main():
     for n, i in island_by_node.items():
         nodes_by_island.setdefault(i, []).append(n)
     best_by_pair = {}
+    number_by_island.update({i: 0 for i in set(island_by_node.values()) if i not in number_by_island})
     for island in ranked:
         if km_by_island[island] < MIN_ISLAND_IN_KM:
             continue
         reached = find_paths_to_other_islands(nodes_by_island[island], island_by_node, island, edges_by_node, MAX_GAP_IN_M)
         for other, (d, path) in reached.items():
             if km_by_island.get(other, 0.0) < MIN_ISLAND_IN_KM:
+                continue
+            if not is_inside(coord_by_node[path[len(path) // 2]], ring):
                 continue
             pair = tuple(sorted((number_by_island[island], number_by_island[other])))
             if pair not in best_by_pair or d < best_by_pair[pair][0]:
@@ -230,9 +266,11 @@ def main():
     km_by_class = {}
     features = []
     for way in ways:
+        if not is_way_inside(way["coords"], ring):
+            continue
         km_by_class[way["c"]] = km_by_class.get(way["c"], 0.0) + length_in_m(way["coords"]) / 1000
         feature = {"c": way["c"], "g": [[round(x, 5), round(y, 5)] for x, y in way["coords"]], "id": way["id"], "n": way["n"]}
-        if "island" in way:
+        if number_by_island.get(way.get("island")):
             feature["i"] = number_by_island[way["island"]]
         features.append(feature)
     payload = {
