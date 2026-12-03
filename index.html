@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glostrup trafik</title>
-<meta name="description" content="Vejregler for veje og kryds i Ejby og Trafiksikkerhedsplan 2024s hastighedsplan for hele Glostrup, vej for vej på kort. Privat sammenstilling af offentlige data.">
+<meta name="description" content="Vejregler for veje og kryds i Ejby og Nordvang samt Trafiksikkerhedsplan 2024s hastighedsplan for hele Glostrup, vej for vej på kort. Privat sammenstilling af offentlige data.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:site_name" content="Glostrup trafik">
 <meta property="og:title" content="Glostrup trafik">
-<meta property="og:description" content="Vejregler for veje og kryds i Ejby og Trafiksikkerhedsplan 2024s hastighedsplan for hele Glostrup, vej for vej på kort. Privat sammenstilling af offentlige data.">
+<meta property="og:description" content="Vejregler for veje og kryds i Ejby og Nordvang samt Trafiksikkerhedsplan 2024s hastighedsplan for hele Glostrup, vej for vej på kort. Privat sammenstilling af offentlige data.">
 <meta property="og:url" content="https://duemunk.github.io/glostrup-trafik/">
 <meta property="og:image" content="https://duemunk.github.io/glostrup-trafik/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -94,7 +94,7 @@
   <section>
     <label for="mode" class="sub" style="margin-bottom:4px">Visning</label>
     <select id="mode">
-      <option value="vejregler">Vejregler: veje og kryds i Ejby</option>
+      <option value="vejregler">Vejregler: veje og kryds i Ejby og Nordvang</option>
       <option value="hastighedsplan-2024">Hastighedsplan: 30 og 40 km/t</option>
       <option value="cykel">Cykelinfrastruktur</option>
       <option value="skoletrafik">Skoletrafik</option>
@@ -113,8 +113,13 @@
     </section>
     <section>
       <h2>Ejby</h2>
-      <p class="sub num" id="totals" style="margin-bottom:8px"></p>
-      <ol id="list" class="rows"></ol>
+      <p class="sub num" id="totals-Ejby" style="margin-bottom:8px"></p>
+      <ol id="list-Ejby" class="rows"></ol>
+    </section>
+    <section>
+      <h2>Nordvang</h2>
+      <p class="sub num" id="totals-Nordvang" style="margin-bottom:8px"></p>
+      <ol id="list-Nordvang" class="rows"></ol>
     </section>
   </div>
 
@@ -194,7 +199,7 @@
     <table>
       <tr><td>Status</td><td>Privat sammenstilling af offentlige data; ikke en myndighedsvurdering</td></tr>
       <tr><td>Grundlag</td><td>OpenStreetMap, Vejdirektoratets vejregler, Åben Dagsorden</td></tr>
-      <tr><td>Omfang</td><td>Vejregler: kun Ejby er gennemgået; resten af kommunen er skraveret. Hastighedsplan: hele kommunen. OpenStreetMap antages at være korrekt, og siden tjekker selv om OSM er ændret siden gennemgangen.</td></tr>
+      <tr><td>Omfang</td><td>Vejregler: kun Ejby og Nordvang er gennemgået; resten af kommunen er skraveret. Hastighedsplan: hele kommunen. OpenStreetMap antages at være korrekt, og siden tjekker selv om OSM er ændret siden gennemgangen.</td></tr>
     </table>
   </section>
 </aside>
@@ -323,8 +328,9 @@ function applyTheme() {
 }
 
 const load = (path) => fetch(path).then((r) => r.json());
-Promise.all([load("data/ejby/reviews.json"), load("data/politik.json"), load("data/ejby/omraade.geojson"), load("data/ambitioner/hastighedsplan-2024.json"), mapReady])
-  .then(([reviews, politik, areas, speedPlan]) => start(reviews, politik, areas, speedPlan));
+const AREAS = ["Ejby", "Nordvang"];
+Promise.all([...AREAS.flatMap((a) => [load(`data/${a.toLowerCase()}/reviews.json`), load(`data/${a.toLowerCase()}/omraade.geojson`)]), load("data/politik.json"), load("data/ambitioner/hastighedsplan-2024.json"), mapReady])
+  .then(([er, ea, nr, na, politik, speedPlan]) => start([...er.map((r) => ({ ...r, area: "Ejby" })), ...nr.map((r) => ({ ...r, area: "Nordvang" }))], politik, { type: "FeatureCollection", features: [...ea.features, ...na.features] }, speedPlan));
 
 function decisionsFor(review, politik) {
   const roads = review.name.split(" / ");
@@ -352,7 +358,7 @@ function start(reviews, politik, areas, speedPlan) {
   const byId = Object.fromEntries(reviews.map((r) => [r.id, r]));
   const features = reviews.filter((r) => r.location).map((r) => ({
     type: "Feature", geometry: { type: "Point", coordinates: [r.location[1], r.location[0]] },
-    properties: { id: r.id, name: r.name, kind: r.kind, status: statusOf(r), decided: hasDecision(r), mangler: r.counts.mangler, flag: "" },
+    properties: { id: r.id, area: r.area, name: r.name, kind: r.kind, status: statusOf(r), decided: hasDecision(r), mangler: r.counts.mangler, flag: "" },
   }));
   const pins = { type: "FeatureCollection", features };
 
@@ -419,10 +425,10 @@ function start(reviews, politik, areas, speedPlan) {
     map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
   }
 
-  const list = document.getElementById("list");
+  const lists = Object.fromEntries(AREAS.map((a) => [a, document.getElementById(`list-${a}`)]));
   const order = { mangler: 0, ukendt: 1, ok: 2 };
   const renderList = () => {
-    list.replaceChildren();
+    Object.values(lists).forEach((l) => l.replaceChildren());
     [...features].sort((a, b) => order[a.properties.status] - order[b.properties.status] || b.properties.mangler - a.properties.mangler).forEach((f) => {
       const li = document.createElement("li");
       li.dataset.status = f.properties.status;
@@ -430,12 +436,15 @@ function start(reviews, politik, areas, speedPlan) {
       const flag = f.properties.flag === "loest" ? ' <span class="chip loest">Muligvis løst</span>' : "";
       li.innerHTML = `<span class="dot" style="background:${CSS_COLOR[f.properties.status]};${f.properties.decided ? "box-shadow:0 0 0 2px var(--pico-background-color),0 0 0 4px var(--violet)" : ""}"></span><span>${esc(f.properties.name)}${flag}</span><span class="kind num">${statusText(f.properties.status, f.properties.mangler)}</span>`;
       li.onclick = () => show(byId[f.properties.id]);
-      list.appendChild(li);
+      lists[f.properties.area].appendChild(li);
     });
     applyFilter();
   };
-  const totals = reviews.reduce((t, r) => (["opfylder", "mangler", "ukendt"].forEach((k) => (t[k] += r.counts[k])), t), { opfylder: 0, mangler: 0, ukendt: 0 });
-  document.getElementById("totals").innerHTML = `${reviews.length} veje og kryds · <b style="color:var(--blue-text)">${forb(totals.mangler)}</b> · ${totals.opfylder} opfylder · ${totals.ukendt} kan ikke vurderes`;
+  for (const a of AREAS) {
+    const rs = reviews.filter((r) => r.area === a);
+    const totals = rs.reduce((t, r) => (["opfylder", "mangler", "ukendt"].forEach((k) => (t[k] += r.counts[k])), t), { opfylder: 0, mangler: 0, ukendt: 0 });
+    document.getElementById(`totals-${a}`).innerHTML = `${rs.length} veje og kryds · <b style="color:var(--blue-text)">${forb(totals.mangler)}</b> · ${totals.opfylder} opfylder · ${totals.ukendt} kan ikke vurderes`;
+  }
   const applyFilter = () => {
     const on = [...document.querySelectorAll("input[data-status]:checked")].map((b) => b.dataset.status);
     const onlyDecided = document.getElementById("only-decided").checked;
@@ -445,7 +454,7 @@ function start(reviews, politik, areas, speedPlan) {
     onLayer("pins-bubble", (id) => map.setFilter(id, visible));
     onLayer("pins-label", (id) => map.setFilter(id, visible));
     map.setFilter("pins-flag", ["all", ["==", ["get", "flag"], "loest"], visible]);
-    list.querySelectorAll("li").forEach((li) => (li.hidden = !on.includes(li.dataset.status) || (onlyDecided && li.dataset.decided !== "true")));
+    document.querySelectorAll("#panel-vejregler ol.rows li").forEach((li) => (li.hidden = !on.includes(li.dataset.status) || (onlyDecided && li.dataset.decided !== "true")));
   };
   document.querySelectorAll("input[data-status], #only-decided").forEach((box) => box.addEventListener("change", applyFilter));
   renderList();
