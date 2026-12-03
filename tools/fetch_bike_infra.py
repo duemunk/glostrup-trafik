@@ -22,7 +22,7 @@ QUERY = f"""[out:json][timeout:90];
 way["highway"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
 out body geom;"""
 MAX_DATA_AGE = datetime.timedelta(minutes=30)
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 
 
 CACHE = REPO / "tools" / ".cache" / "overpass-highways.json"
@@ -47,7 +47,11 @@ def request_elements():
         except OSError as error:
             errors.append(f"{endpoint}: {error}")
         else:
-            payload = json.load(response)
+            try:
+                payload = json.load(response)
+            except ValueError as error:
+                errors.append(f"{endpoint}: {error}")
+                continue
             base = payload.get("osm3s", {}).get("timestamp_osm_base", "")
             age = datetime.datetime.now(datetime.UTC) - datetime.datetime.fromisoformat(base.replace("Z", "+00:00"))
             if age <= MAX_DATA_AGE:
