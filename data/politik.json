@@ -579,6 +579,65 @@
      "KB 27-08-2025, punkt 13 (status)",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/72120/121228"
     ]
+   ],
+   "schools": [
+    "Ejby Skole",
+    "Nordvangskolen",
+    "Vestervangskolen",
+    "Søndervangskolen"
+   ]
+  },
+  {
+   "id": "mte-2022-11-03-sportsvej-hospital-dispensation",
+   "date": "2022-11-03",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "beslutning",
+   "title": "Sportsvej: dispensation til ind- og udkørsel for hospitalets medarbejdere fastholdt",
+   "summary": "15 bemærkninger i høringen (14 fra borgere, 1 fra Albertslund Kommune). Fra sagen: \"Borgerne gør opmærksom på, at Sportsvej er en skolevej.\" Administrationens bemærkning: \"Sportsvej er en sikker skolevej. Vejen kan ikke blive mere trafiksikker end den er i dag.\" Trafikanalysen anslår ca. 220 ekstra køretøjer dagligt, heraf ca. 160 på Sportsvej, som i dag har ca. 2750 biler om dagen. Indstillingen godkendt; kravet om adgangskontrol fastholdes.",
+   "status": "vedtaget",
+   "places": [
+    {
+     "road": "Sportsvej",
+     "what": "Nødvejen fra Rigshospitalet Glostrup må bruges af akutbiler og ansatte; ca. 160 ekstra køretøjer dagligt anslået. 40 km/t og gentagne bump."
+    }
+   ],
+   "schools": [
+    "Vestervangskolen"
+   ],
+   "links": [
+    [
+     "MTEU 03-11-2022, punkt 7",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/103665/169605"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2023-02-02-ensretning-florasvej-sofielundsvej",
+   "date": "2023-02-02",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Trafikforsøg med morgenensretning af Florasvej og Sofielundsvej",
+   "summary": "\"Ensretning af Florasvej og Sofielundsvej som trafikforsøg (som en del af bevillingen til sikre skoleveje).\" Fra 30. januar 2023 forbud mod at køre ind på Florasvej fra Gerdasvej kl. 7.30-8.00, i samarbejde med skolen \"for, skabe mere ro omkring ankomst til Søndervangskolen omkring skolestart\"; forsøget løber til medio maj 2023. Tilsvarende forsøg på Sofielundsvej fra 1. februar til sommerferien.",
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Florasvej",
+     "what": "Indkørsel forbudt fra Gerdasvej kl. 7.30-8.00 (forsøg fra 30-01-2023)."
+    },
+    {
+     "road": "Sofielundsvej",
+     "what": "Ensretning om morgenen (forsøg fra 01-02-2023)."
+    }
+   ],
+   "schools": [
+    "Søndervangskolen",
+    "Nordvangskolen"
+   ],
+   "links": [
+    [
+     "MTEU 02-02-2023, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/102553/167781"
+    ]
    ]
   },
   {
@@ -608,6 +667,52 @@
    ]
   },
   {
+   "id": "mte-2023-08-10-nordvang-vejudvidelse",
+   "date": "2023-08-10",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Vejudvidelse ved Nordvangskolen og status for ensretningsforsøg",
+   "summary": "\"Som en del af puljen til sikre skoleveje ønskede Nordvangskolen at få udvidet vejen vest for skolen for at forbedre forældrenes mulighed for at sætte børnene af tæt på skolen.\" Vejen er udvidet, og der er lavet et hul i muren ind til skolegården. \"Udvidelsen løber samlet set op i ca. 1 mio. kr.\" \"Forsøget med ensretning af trafik ved Søndervangsskolen forventes at fortsætte, mens ensretningsforsøget ved Nordvangsskolen ikke kan fortsætte pga. manglende videre godkendelse af Politiet.\"",
+   "amount_dkk": 1000000,
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Sofielundsvej",
+     "what": "Ensretningsforsøget ved Nordvangskolen fortsatte ikke (politiet)."
+    },
+    {
+     "road": "Florasvej",
+     "what": "Ensretningsforsøget ved Søndervangskolen forventes at fortsætte."
+    }
+   ],
+   "schools": [
+    "Nordvangskolen",
+    "Søndervangskolen"
+   ],
+   "links": [
+    [
+     "MTEU 10-08-2023, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/100869/164937"
+    ]
+   ]
+  },
+  {
+   "id": "mte-2023-11-02-skoletrafiktest-2023",
+   "date": "2023-11-02",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Kommunernes Skoletrafiktest 2023: 706 point",
+   "summary": "\"I år har Glostrup Kommune fået 706 point og ligger dermed på en 23. plads. Sidste år fik vi 219 point i testen.\" Begrundelse: skolerne har prioriteret gå-prøver og cyklistprøver, og kommunen arbejder sammen med politiet. Forbedringspotentiale ifølge administrationen: at skrive trafikundervisningen ind i Trafiksikkerhedsplanen.",
+   "status": "gennemført",
+   "places": [],
+   "links": [
+    [
+     "MTEU 02-11-2023, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/99729/163113"
+    ]
+   ]
+  },
+  {
    "id": "mte-2023-11-30-trafiksanering-nordvang",
    "date": "2023-11-30",
    "body": "Miljø-, Teknik- og Ejendomsudvalget",
@@ -618,7 +723,7 @@
    "places": [
     {
      "road": "Sofielundsvej",
-     "what": "Bump, permanent morgenensretning, stele ved Nordvangs Allé, cyklistsluse ved Langagervej."
+     "what": "Bump, permanent morgenensretning, stele ved Nordvangs Allé, cyklistsluse ved Langagervej. \"Ved Nordvangskolen etableres 2 faste tavler, som placeres på Sofielundsvej lige øst for Ørnevej.\""
     },
     {
      "road": "Duevej",
@@ -639,6 +744,9 @@
      "MTEU 30-11-2023, punkt 9",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/99269/162445"
     ]
+   ],
+   "schools": [
+    "Nordvangskolen"
    ]
   },
   {
@@ -762,6 +870,36 @@
    ]
   },
   {
+   "id": "mte-2024-06-03-belysning-florasvej",
+   "date": "2024-06-03",
+   "body": "Miljø-, Teknik- og Ejendomsudvalget",
+   "kind": "orientering",
+   "title": "Ny belysning, bump og 40 km/t på Florasvej (Søndervangskolen)",
+   "summary": "Søndervangskolen og Center for Miljø og Teknik har aftalt, at skolens resterende midler fra Sikre Skoleveje bruges til belysning langs Florasvej. \"Endvidere vil der i sommerferien bliver der desuden anlagt et ekstra bump på Florasvej ligesom hastigheden bliver sat ned til 40 km/t.\" Restmidler for Ejby Skole afventer fjernvarme; i Vestervangskolens område planlægges en cykelrampe fra Sydvestvej til Ring 3.",
+   "status": "gennemført",
+   "places": [
+    {
+     "road": "Florasvej",
+     "what": "Ekstra belysning, ekstra bump og 40 km/t. Tidligere: kiss and ride og morgenensretning."
+    },
+    {
+     "road": "Sydvestvej",
+     "what": "Planlagt cykelrampe til Ring 3 for elever syd for banen."
+    }
+   ],
+   "schools": [
+    "Søndervangskolen",
+    "Ejby Skole",
+    "Vestervangskolen"
+   ],
+   "links": [
+    [
+     "MTEU 03-06-2024, punkt 3",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/97225/159069"
+    ]
+   ]
+  },
+  {
    "id": "mte-2024-08-15-bump-ejby",
    "date": "2024-08-15",
    "body": "Miljø-, Teknik- og Ejendomsudvalget",
@@ -824,6 +962,22 @@
    ]
   },
   {
+   "id": "bsu-2025-01-08-skoletrafiktest-2024",
+   "date": "2025-01-08",
+   "body": "Børne- og Skoleudvalget",
+   "kind": "orientering",
+   "title": "Kommunernes Skoletrafiktest 2024: 741 point",
+   "summary": "\"I år har Glostrup Kommune fået 741 point og ligger dermed på en 27. plads. Sidste år fik kommunen 706 point i testen.\" Administrationen nævner, at resultatet kan se anderledes ud næste år, \"når de 4 skoler skal svare hver for sig i stedet for som én skole.\"",
+   "status": "gennemført",
+   "places": [],
+   "links": [
+    [
+     "BSU 08-01-2025, punkt 13",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/95021/155441"
+    ]
+   ]
+  },
+  {
    "id": "kb-2025-02-26-ensretning-jernbanevej",
    "date": "2025-02-26",
    "body": "Kommunalbestyrelsen",
@@ -871,6 +1025,10 @@
     {
      "road": "Banemarksvej",
      "what": "Ansøgning til Cykelpulje 2025."
+    },
+    {
+     "road": "Sydvestvej",
+     "what": "Ansøgning til Cykelpulje 2025: \"Anlæg af fællessti mellem Søndre Ringvej og Sydvestvej, som et skolevejsprojekt for eleverne fra Banemarksvej, der skal i skole på Vestervangskolen.\" Restmidler i Vestervang: \"840.000 kr., som forventes at indgå i finansieringen af cykelrampe fra Ring 3 til Sydvestvej.\""
     }
    ],
    "links": [
@@ -878,6 +1036,9 @@
      "MTEU 03-04-2025, punkt 3",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/93837/153417"
     ]
+   ],
+   "schools": [
+    "Vestervangskolen"
    ]
   },
   {
@@ -955,6 +1116,11 @@
      "KB 27-08-2025, punkt 13",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/72120/121228"
     ]
+   ],
+   "schools": [
+    "Ejby Skole",
+    "Nordvangskolen",
+    "Søndervangskolen"
    ]
   },
   {
@@ -1075,6 +1241,22 @@
    ]
   },
   {
+   "id": "bsu-2025-12-03-skoletrafiktest-2025",
+   "date": "2025-12-03",
+   "body": "Børne- og Skoleudvalget",
+   "kind": "orientering",
+   "title": "Kommunernes Skoletrafiktest 2025: 681 point",
+   "summary": "\"I år har Glostrup Kommune fået 681 point, mens vi sidste år fik vi 741 point i testen.\" Fra sagen: \"En af grundene til, at vi er faldet i antal point skyldes blandt andet, at der sidste år blev skrevet, at alle skoler har en trafikpolitik. Det har alle skoler ikke.\"",
+   "status": "gennemført",
+   "places": [],
+   "links": [
+    [
+     "BSU 03-12-2025, punkt 6",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/91101/149433"
+    ]
+   ]
+  },
+  {
    "id": "kb-2026-01-28-medlemsforslag-ejbysvinget",
    "date": "2026-01-28",
    "body": "Kommunalbestyrelsen",
@@ -1096,6 +1278,22 @@
     [
      "KB 28-01-2026, punkt 13",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/90405/148609"
+    ]
+   ]
+  },
+  {
+   "id": "kb-2026-01-28-letbaneovergang-roedovre-nord",
+   "date": "2026-01-28",
+   "body": "Kommunalbestyrelsen",
+   "kind": "beslutning",
+   "title": "Sikring af letbaneovergang syd for Rødovre Nord (medlemsforslag fra Venstre)",
+   "summary": "Venstre (Torben Martinsen) foreslog, at forvaltningen undersøger ansvaret for letbaneovergangene, kræver lysregulering som ved Ejby Smedevej, hvis ansvaret ligger hos Hovedstadens Letbane, og sikrer opmaling af fodgængerfelt på cykelstien. Fra forslaget: \"Målet er at skabe en sikker overgang for alle – og især for de børn, som hver dag færdes på denne skolevej.\" Kasper Damsgaards (A) ændringsforslag godkendt: \"Medlemsforslaget godkendes, idet evt. opmaling sker i overensstemmelse med Vejdirektoratets anbefalinger.\"",
+   "status": "vedtaget",
+   "places": [],
+   "links": [
+    [
+     "KB 28-01-2026, punkt 14",
+     "https://dagsorden.glostrup.dk/meeting/agendaitem/print/90405/148613"
     ]
    ]
   },
@@ -1356,6 +1554,13 @@
      "MTEU 04-06-2026, punkt 14",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/122789/202433"
     ]
+   ],
+   "schools": [
+    "Ejby Skole",
+    "Nordvangskolen",
+    "Vestervangskolen",
+    "Skovvangskolen",
+    "Søndervangskolen"
    ]
   },
   {
@@ -1410,6 +1615,9 @@
      "KB 24-06-2026, punkt 10",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/123101/203141"
     ]
+   ],
+   "schools": [
+    "Vestervangskolen"
    ]
   },
   {
@@ -1504,6 +1712,25 @@
     [
      "KB 16-09-2026, punkt 6",
      "https://dagsorden.glostrup.dk/meeting/agendaitem/print/124741/205113"
+    ]
+   ]
+  },
+  {
+   "id": "sb-2026-09-24-fodgaengerfelt-ejbyskolen",
+   "date": "2026-09-24",
+   "body": "Skolebestyrelsen for Nordvang- og Ejbyskolen",
+   "kind": "orientering",
+   "title": "Fodgængerfelt ved Ejbyskolen",
+   "summary": "Fra referatet: \"Der kommer fodgængerfelt ved Ejbyskolen.\"",
+   "status": "planlagt",
+   "places": [],
+   "schools": [
+    "Ejby Skole"
+   ],
+   "links": [
+    [
+     "Skolebestyrelsen 24-09-2026, referat (bilag)",
+     "https://dagsorden.glostrup.dk/meeting/attachment/252208"
     ]
    ]
   },

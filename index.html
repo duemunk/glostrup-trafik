@@ -572,7 +572,7 @@ function start(reviews, politik, areas, speedPlan) {
   const schoolKey = (t) => t.toLowerCase().replace(/[\s-]/g, "");
   const showSchool = (name) => {
     const key = schoolKey(name);
-    const ds = politik.decisions.filter((d) => schoolKey([d.title, d.summary, ...(d.places || []).map((p) => Object.values(p).join(" "))].join(" ")).includes(key)).sort((a, b) => b.date.localeCompare(a.date));
+    const ds = politik.decisions.filter((d) => schoolKey([d.title, d.summary, ...(d.schools || []), ...(d.places || []).map((p) => Object.values(p).join(" "))].join(" ")).includes(key)).sort((a, b) => b.date.localeCompare(a.date));
     const detail = document.getElementById("detail");
     detail.innerHTML = `
       <button class="close secondary outline" onclick="document.getElementById('detail').hidden = true">Luk ✕</button>
@@ -630,8 +630,8 @@ function renderSkoletrafik(sk) {
   const groups = {};
   sk.questions.forEach((q) => ((groups[`${q.form === "kommune" ? "Kommune" : "Skoler"} · ${q.category}`] ||= []).push(q)));
   document.getElementById("sk-questions").innerHTML = Object.entries(groups).map(([g, qs]) => `<h3 class="sub" style="margin:10px 0 4px">${esc(g)}</h3><ul class="items">${qs.map((q) => `<li><div class="ck">${esc(q.label)} <span class="mini num">${q.max ? `max ${q.max} p` : "0 p"}</span></div><div class="mini">🔒 ${esc(sk.answers_note)}</div></li>`).join("")}</ul>`).join("");
-  const agenda = sk.agenda[0];
-  document.getElementById("sk-source").innerHTML = `Kilder: <a href="${esc(latest.source)}" target="_blank" rel="noopener">Rådet for Sikker Trafik, pointoversigt ${latest.year}</a> · <a href="${esc(agenda.source)}" target="_blank" rel="noopener">${esc(agenda.source_label)}</a> · Spørgeskemaer: <a href="${esc(sk.forms.kommune)}" target="_blank" rel="noopener">kommune</a>, <a href="${esc(sk.forms.skole)}" target="_blank" rel="noopener">skole</a> · Skoler fra OpenStreetMap, hentet <span class="num">${fmtDate(sk.fetched)}</span>`;
+  const agendaSources = [...new Map(sk.agenda.map((a) => [a.source, a])).values()];
+  document.getElementById("sk-source").innerHTML = `Kilder: <a href="${esc(latest.source)}" target="_blank" rel="noopener">Rådet for Sikker Trafik, pointoversigt ${latest.year}</a> · ${agendaSources.map((a) => `<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(a.source_label)}</a>`).join(" · ")} · Spørgeskemaer: <a href="${esc(sk.forms.kommune)}" target="_blank" rel="noopener">kommune</a>, <a href="${esc(sk.forms.skole)}" target="_blank" rel="noopener">skole</a> · Skoler fra OpenStreetMap, hentet <span class="num">${fmtDate(sk.fetched)}</span>`;
 }
 
 function renderAmbition(plan, politik, showRoad, area) {
