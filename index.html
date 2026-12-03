@@ -630,6 +630,14 @@ function start(reviews, politik, areas, speedPlan) {
   select.addEventListener("change", () => setMode(select.value));
   setMode(initialMode);
   map.on("moveend", writeHash);
+  window.addEventListener("hashchange", () => {
+    const raw = location.hash.slice(1);
+    const params = new URLSearchParams(raw.includes("=") ? raw : `mode=${raw}`);
+    const mode = MODES.includes(params.get("mode")) ? params.get("mode") : "vejregler";
+    const [zoom, lat, lng] = (params.get("map") || "").split("/").map(Number);
+    if ([zoom, lat, lng].every(Number.isFinite)) map.jumpTo({ center: [lng, lat], zoom });
+    if (mode !== select.value) setMode(mode);
+  });
 }
 
 function renderSkoletrafik(sk) {
