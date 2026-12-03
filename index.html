@@ -165,6 +165,12 @@
     <section>
       <p class="mini" id="sk-source"></p>
     </section>
+    <section>
+      <details>
+        <summary id="unplaced-sum">Sager uden placering på kortet</summary>
+        <ol id="unplaced" class="rows"></ol>
+      </details>
+    </section>
   </div>
 
   <div id="panel-cykel" hidden>
@@ -329,7 +335,17 @@ function decisionsFor(review, politik) {
 const decisionsHtml = (ds) => (ds.length ? `<h2>Beslutninger</h2><ul class="decisions">${ds.map((d) => `<li><span class="chip ${d.status === "udskudt" || d.status === "afvist" ? "ukendt" : "besluttet"}">${esc(d.status)}</span> <span class="num">${fmtDate(d.date)}</span> · ${esc(d.body)}<br><b>${esc(d.title)}</b>${d.amount_dkk ? ` · <span class="num">${Number(d.amount_dkk).toLocaleString("da-DK")} kr.</span>` : ""}<div class="mini">${esc(d.summary)}</div>${(d.links || []).map(([l, u]) => `<a class="mini" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</li>`).join("")}</ul>` : "");
 const isPending = (d) => ["vedtaget", "planlagt"].includes(d.status) && (d.amount_dkk || d.kind === "bevilling" || d.status === "planlagt");
 
+function renderUnplaced(politik) {
+  const ds = politik.decisions.filter((d) => !(d.places || []).length).sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById("unplaced-sum").textContent = `Sager uden placering på kortet (${ds.length})`;
+  document.getElementById("unplaced").innerHTML = ds.map((d) => {
+    const [label, url] = (d.links || [])[0] || [];
+    return `<li><span class="num sub">${esc(d.date)}</span> ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(d.title)}</a>` : esc(d.title)}<br><span class="sub">${esc(d.body)}${label ? ` · ${esc(label)}` : ""}</span></li>`;
+  }).join("");
+}
+
 function start(reviews, politik, areas, speedPlan) {
+  renderUnplaced(politik);
   const decided = Object.fromEntries(reviews.map((r) => [r.id, decisionsFor(r, politik)]));
   const statusOf = (r) => (r.counts.mangler > 0 ? "mangler" : r.counts.opfylder >= r.counts.ukendt ? "ok" : "ukendt");
   const hasDecision = (r) => decided[r.id].some(isPending);
