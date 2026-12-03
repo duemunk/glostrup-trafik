@@ -97,6 +97,7 @@
       <option value="vejregler">Vejregler: veje og kryds i Ejby</option>
       <option value="hastighedsplan-2024">Hastighedsplan: 30 og 40 km/t</option>
       <option value="cykel">Cykelinfrastruktur</option>
+      <option value="skoletrafik">Skoletrafik</option>
     </select>
   </section>
 
@@ -143,6 +144,26 @@
         <span class="filters"><span class="bar" style="background:repeating-linear-gradient(90deg,var(--spd-pending) 0 5px,transparent 5px 8px)"></span>Besluttet</span>
         <span class="filters"><span class="bar" style="background:var(--spd-no)"></span>Endnu ikke 30 eller 40 km/t</span>
       </div>
+    </section>
+  </div>
+
+  <div id="panel-skoletrafik" hidden>
+    <section>
+      <h2>Kommunernes Skoletrafiktest</h2>
+      <div class="big num" id="sk-points"></div>
+      <p class="sub num" id="sk-rank"></p>
+    </section>
+    <section>
+      <h2>Point pr. år</h2>
+      <svg id="sk-chart" viewBox="0 0 320 150" width="100%" role="img" aria-label="Point i Skoletrafiktesten pr. år"></svg>
+      <div class="filters mini" id="sk-legend"></div>
+    </section>
+    <section>
+      <h2>Spørgsmål</h2>
+      <div id="sk-questions"></div>
+    </section>
+    <section>
+      <p class="mini" id="sk-source"></p>
     </section>
   </div>
 
@@ -215,6 +236,7 @@ const PATH_CASING = w([[12, 1.5], [16, 2.2 * 1.25 + 1], [20, 2.2 * 20 + 1]]);
 const PATH_FILL = w([[13, 0], [16, 2.2 * 1.25], [20, 2.2 * 20]]);
 const roadClasses = [["motorway", 14], ["trunk", 12], ["primary", 11], ["secondary", 9], ["tertiary", 8], ["minor", 6.5], ["service", 3.5]];
 const LOCAL = typeof LOCAL_BASEMAP === "string";
+const SK_OWN = "#185fa5", SK_MEDIAN = "#888780", SK_WINNER = "#3b6d11";
 const roadFilter = (cls) => LOCAL ? ["==", ["get", "kind"], cls] : ["all", ["==", ["get", "class"], cls], ["!=", ["get", "brunnel"], "tunnel"], ["!", ["in", ["coalesce", ["get", "service"], ""], ["literal", ["driveway", "parking_aisle"]]]]];
 const base = (layer) => LOCAL ? { ...layer, source: "base", "source-layer": undefined } : layer;
 const style = LOCAL ? {
@@ -247,7 +269,20 @@ const style = LOCAL ? {
     { id: "place-label", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 15, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } },
   ],
 };
-const map = new maplibregl.Map({ container: "map", style, center: [12.407, 55.6955], zoom: 14.5, maxBounds: LOCAL ? [[12.385, 55.688], [12.43, 55.708]] : [[12.30, 55.63], [12.50, 55.74]] });
+const MODES = ["hastighedsplan-2024", "cykel", "skoletrafik"];
+const hashParams = new URLSearchParams(location.hash.slice(1).includes("=") ? location.hash.slice(1) : `mode=${location.hash.slice(1)}`);
+const initialMode = MODES.includes(hashParams.get("mode")) ? hashParams.get("mode") : "vejregler";
+const [hashZoom, hashLat, hashLng] = (hashParams.get("map") || "").split("/").map(Number);
+const hasHashView = [hashZoom, hashLat, hashLng].every(Number.isFinite);
+const writeHash = () => {
+  const c = map.getCenter();
+  const params = new URLSearchParams();
+  const mode = document.getElementById("mode").value;
+  if (mode !== "vejregler") params.set("mode", mode);
+  params.set("map", `${map.getZoom().toFixed(2)}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
+  history.replaceState(null, "", `#${params.toString().replaceAll("%2F", "/")}`);
+};
+const map = new maplibregl.Map({ container: "map", style, center: hasHashView ? [hashLng, hashLat] : [12.407, 55.6955], zoom: hasHashView ? hashZoom : 14.5, maxBounds: LOCAL ? [[12.385, 55.688], [12.43, 55.708]] : [[12.30, 55.63], [12.50, 55.74]] });
 const onLayer = (id, fn) => map.getLayer(id) && fn(id);
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
 map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
@@ -523,26 +558,80 @@ function start(reviews, politik, areas, speedPlan) {
       map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 120, maxZoom: 17 });
     };
   }));
+  const SCHOOL_LAYERS = ["schools", "schools-label"];
+  let schoolLoaded = null;
+  const loadSchools = () => (schoolLoaded ||= load("data/skoletrafik/skoletrafiktest.json").then((sk) => {
+    map.addSource("schools", { type: "geojson", data: { type: "FeatureCollection", features: sk.schools.map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: s.c }, properties: { name: s.name } })) } });
+    map.addLayer({ id: "schools", type: "circle", source: "schools", paint: { "circle-radius": 7, "circle-color": SK_OWN, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+    if (!LOCAL) map.addLayer({ id: "schools-label", type: "symbol", source: "schools", layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top" }, paint: { "text-color": SK_OWN, "text-halo-color": "#fff", "text-halo-width": 2 } });
+    map.on("click", "schools", (ev) => showSchool(ev.features[0].properties.name));
+    map.on("mouseenter", "schools", () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", "schools", () => (map.getCanvas().style.cursor = ""));
+    renderSkoletrafik(sk);
+  }));
+  const schoolKey = (t) => t.toLowerCase().replace(/[\s-]/g, "");
+  const showSchool = (name) => {
+    const key = schoolKey(name);
+    const ds = politik.decisions.filter((d) => schoolKey([d.title, d.summary, ...(d.places || []).map((p) => Object.values(p).join(" "))].join(" ")).includes(key)).sort((a, b) => b.date.localeCompare(a.date));
+    const detail = document.getElementById("detail");
+    detail.innerHTML = `
+      <button class="close secondary outline" onclick="document.getElementById('detail').hidden = true">Luk ✕</button>
+      <h1>${esc(name)}</h1>
+      ${ds.length ? decisionsHtml(ds) : `<p class="sub">Ingen beslutninger nævner skolen</p>`}`;
+    detail.hidden = false;
+    detail.scrollTop = 0;
+  };
   const select = document.getElementById("mode");
   const setMode = (mode) => {
-    const bike = mode === "cykel";
+    const bike = mode === "cykel", skole = mode === "skoletrafik";
+    document.getElementById("panel-skoletrafik").hidden = !skole;
+    if (skole) loadSchools().then(() => SCHOOL_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible")));
+    else SCHOOL_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
     document.getElementById("panel-cykel").hidden = !bike;
     if (bike) loadBike().then(() => BIKE_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "visible")));
     else BIKE_LAYERS.forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", "none"));
     const amb = mode !== "vejregler";
     document.getElementById("panel-vejregler").hidden = amb;
-    document.getElementById("panel-ambition").hidden = !amb || bike;
+    document.getElementById("panel-ambition").hidden = !amb || bike || skole;
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
-    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb && !bike ? "visible" : "none"));
+    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb && !bike && !skole ? "visible" : "none"));
     map.getSource("fog").setData(fogFor(amb ? speedAreas : areas));
     map.getSource("reviewed").setData(amb ? speedAreas : areas);
-    if (amb && !bike) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
+    if (amb && !bike && !skole) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
     select.value = mode;
-    history.replaceState(null, "", amb ? `#${mode}` : location.pathname + location.search);
+    writeHash();
   };
   select.addEventListener("change", () => setMode(select.value));
-  setMode(["hastighedsplan-2024", "cykel"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "vejregler");
+  setMode(initialMode);
+  map.on("moveend", writeHash);
+}
+
+function renderSkoletrafik(sk) {
+  const latest = sk.years[sk.years.length - 1];
+  const pointsByYear = {};
+  sk.agenda.forEach((a) => (pointsByYear[a.year] = a.points));
+  sk.years.forEach((y) => (pointsByYear[y.year] = y.points));
+  document.getElementById("sk-points").textContent = `${latest.points} / ${latest.max_points} point`;
+  document.getElementById("sk-rank").textContent = `${latest.year} · nr. ${latest.rank} af ${latest.kommune_count} kommuner`;
+  const own = Object.entries(pointsByYear).map(([y, p]) => [Number(y), p]).sort((a, b) => a[0] - b[0]);
+  const medians = sk.years.filter((y) => y.median != null).map((y) => [y.year, y.median]);
+  const winners = sk.years.filter((y) => y.winner).map((y) => [y.year, y.winner.points]);
+  const years = own.map(([y]) => y), y0 = Math.min(...years), y1 = Math.max(...years);
+  const W = 320, H = 150, L = 34, R = 40, T = 12, B = 22;
+  const x = (y) => (y1 === y0 ? (L + W - R) / 2 : L + ((y - y0) / (y1 - y0)) * (W - L - R));
+  const v = (p) => T + (1 - p / 1000) * (H - T - B);
+  const series = (pts, color, label, dy = 4) => `${pts.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map(([a, b]) => `${x(a)},${v(b)}`).join(" ")}"/>` : ""}${pts.map(([a, b]) => `<circle cx="${x(a)}" cy="${v(b)}" r="4" fill="${color}"><title>${label} ${a}: ${b}</title></circle><text x="${a === y0 && y1 !== y0 ? x(a) - 7 : x(a) + 7}" y="${v(b) + dy}" font-size="11" fill="${color}" text-anchor="${a === y0 && y1 !== y0 ? "end" : "start"}" style="font-variant-numeric:tabular-nums">${b}</text>`).join("")}`;
+  const grid = [0, 500, 1000].map((p) => `<line x1="${L}" x2="${W - R}" y1="${v(p)}" y2="${v(p)}" stroke="currentColor" stroke-opacity="0.15"/><text x="${L - 4}" y="${v(p) + 4}" font-size="10" text-anchor="end" fill="currentColor" opacity="0.6" style="font-variant-numeric:tabular-nums">${p}</text>`).join("");
+  const axis = years.map((y) => `<text x="${x(y)}" y="${H - 6}" font-size="10" text-anchor="middle" fill="currentColor" opacity="0.6" style="font-variant-numeric:tabular-nums">${y}</text>`).join("");
+  document.getElementById("sk-chart").innerHTML = grid + axis + series(winners, SK_WINNER, "Højeste") + series(medians, SK_MEDIAN, "Median", 16) + series(own, SK_OWN, "Glostrup", -4);
+  const w = latest.winner;
+  document.getElementById("sk-legend").innerHTML = [[SK_OWN, "Glostrup"], [SK_MEDIAN, "Median, alle kommuner"], [SK_WINNER, `Højeste: ${esc(w.name.replace(/ Kommune$/, ""))}`]].map(([c, l]) => `<span class="filters"><span class="dot" style="background:${c}"></span>${l}</span>`).join("");
+  const groups = {};
+  sk.questions.forEach((q) => ((groups[`${q.form === "kommune" ? "Kommune" : "Skoler"} · ${q.category}`] ||= []).push(q)));
+  document.getElementById("sk-questions").innerHTML = Object.entries(groups).map(([g, qs]) => `<h3 class="sub" style="margin:10px 0 4px">${esc(g)}</h3><ul class="items">${qs.map((q) => `<li><div class="ck">${esc(q.label)} <span class="mini num">${q.max ? `max ${q.max} p` : "0 p"}</span></div><div class="mini">🔒 ${esc(sk.answers_note)}</div></li>`).join("")}</ul>`).join("");
+  const agenda = sk.agenda[0];
+  document.getElementById("sk-source").innerHTML = `Kilder: <a href="${esc(latest.source)}" target="_blank" rel="noopener">Rådet for Sikker Trafik, pointoversigt ${latest.year}</a> · <a href="${esc(agenda.source)}" target="_blank" rel="noopener">${esc(agenda.source_label)}</a> · Spørgeskemaer: <a href="${esc(sk.forms.kommune)}" target="_blank" rel="noopener">kommune</a>, <a href="${esc(sk.forms.skole)}" target="_blank" rel="noopener">skole</a> · Skoler fra OpenStreetMap, hentet <span class="num">${fmtDate(sk.fetched)}</span>`;
 }
 
 function renderAmbition(plan, politik, showRoad, area) {
