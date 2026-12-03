@@ -145,9 +145,9 @@
     </section>
     <section>
       <div class="filters">
-        <span class="filters"><span class="bar" style="background:var(--green)"></span>Opfylder planen</span>
-        <span class="filters"><span class="bar" style="background:repeating-linear-gradient(90deg,var(--spd-pending) 0 5px,transparent 5px 8px)"></span>Besluttet</span>
-        <span class="filters"><span class="bar" style="background:var(--spd-no)"></span>Endnu ikke 30 eller 40 km/t</span>
+        <span class="filters"><span class="bar" style="background:var(--green)"></span><b class="num" style="color:var(--green-text)">30</b> Opfylder planen</span>
+        <span class="filters"><span class="bar" style="background:repeating-linear-gradient(90deg,var(--spd-pending) 0 5px,transparent 5px 8px)"></span><b class="num" style="color:var(--spd-pending-text)">50→40</b> Besluttet</span>
+        <span class="filters"><span class="bar" style="background:var(--spd-no)"></span><b class="num" style="color:var(--spd-no-text)">50→40</b> Endnu ikke · ?→40 uden skilt i OSM</span>
       </div>
     </section>
   </div>
@@ -313,8 +313,9 @@ function applyTheme() {
   paint("building", "fill-color", p.building); paint("building", "fill-outline-color", p.buildingLine);
   paint("road-label", "text-color", p.roadLabel); paint("road-label", "text-halo-color", p.halo);
   paint("place-label", "text-color", p.ink); paint("place-label", "text-halo-color", p.halo);
-  paint("speed", "line-color", ["match", ["get", "state"], "ok", p.ok, p.spdNo]);
+  paint("speed", "line-color", ["case", ["!=", ["get", "state"], "ok"], p.spdNo, ["<", ["get", "speed"], 40], theme === "dark" ? "#4E7F1C" : "#27500A", p.ok]);
   paint("speed-decided", "line-color", p.spdPending);
+  paint("speed-label", "text-color", ["match", ["get", "state"], "ok", p.text.ok, "besluttet", theme === "dark" ? "#FAC775" : "#854F0B", theme === "dark" ? "#F7C1C1" : "#A32D2D"]); paint("speed-label", "text-halo-color", p.halo);
   paint("ts-label", "text-color", p.ink); paint("ts-label", "text-halo-color", p.halo);
   paint("fog", "fill-color", p.fog); paint("fog-hatch", "fill-pattern", `fog-hatch-${theme}`);
   paint("reviewed-edge", "line-color", p.ink); paint("reviewed-label", "text-color", p.ink); paint("reviewed-label", "text-halo-color", p.halo);
@@ -382,7 +383,7 @@ function start(reviews, politik, areas, speedPlan) {
   map.addSource("fog", { type: "geojson", data: fogFor(areas) });
   map.addSource("reviewed", { type: "geojson", data: areas });
   map.addSource("pins", { type: "geojson", data: pins });
-  map.addSource("speed", { type: "geojson", data: { type: "FeatureCollection", features: speedPlan.roads.map((r) => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.geometry }, properties: { name: r.name, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler" } })) } });
+  map.addSource("speed", { type: "geojson", data: { type: "FeatureCollection", features: speedPlan.roads.map((r) => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.geometry }, properties: { name: r.name, speed: r.maxspeed ?? r.target_kmh, label: r.ok ? `${r.maxspeed ?? r.target_kmh}` : `${r.maxspeed ?? "?"} → ${r.target_kmh}`, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler" } })) } });
   const zones = speedPlan.zones || { type: "FeatureCollection", features: [] };
   const areaStats = {};
   speedPlan.roads.forEach((r) => {
@@ -394,12 +395,41 @@ function start(reviews, politik, areas, speedPlan) {
   });
   zones.features.forEach((f, i) => { f.id = i; const st = areaStats[f.properties.name]; f.properties.pct = st && st.km ? st.ok / st.km : -1; });
   const pctColor = ["case", ["<", ["get", "pct"], 0], "#888780", ["interpolate", ["linear"], ["get", "pct"], 0, "#E24B4A", 0.5, "#EF9F27", 1, "#639922"]];
+  const pointAlong = (line, distance) => {
+    for (let i = 1; i < line.length; i++) {
+      const step = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+      if (distance <= step) return [line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * distance) / (step || 1), line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * distance) / (step || 1)];
+      distance -= step;
+    }
+    return line[line.length - 1];
+  };
+  const speedLabelPoints = {};
+  for (const r of speedPlan.roads) {
+    const label = r.ok ? `${r.maxspeed ?? r.target_kmh}` : `${r.maxspeed ?? "?"} → ${r.target_kmh}`;
+    const key = `${r.name}|${label}`;
+    const length = r.geometry.slice(1).reduce((sum, c, i) => sum + Math.hypot(c[0] - r.geometry[i][0], c[1] - r.geometry[i][1]), 0);
+    if (!speedLabelPoints[key] || length > speedLabelPoints[key].length) speedLabelPoints[key] = { length, label, state: r.ok ? "ok" : r.decided ? "besluttet" : "mangler", coordinates: pointAlong(r.geometry, length / 2) };
+  }
+  map.addSource("speed-points", { type: "geojson", data: { type: "FeatureCollection", features: Object.values(speedLabelPoints).map((p) => ({ type: "Feature", properties: { label: p.label, state: p.state }, geometry: { type: "Point", coordinates: p.coordinates } })) } });
   map.addSource("ts", { type: "geojson", data: zones });
+  const labelPoint = (ring) => {
+    const xs = ring.map((c) => c[0]), ys = ring.map((c) => c[1]);
+    const inside = ([x, y]) => ring.reduce((acc, [x1, y1], i) => { const [x2, y2] = ring[(i + 1) % ring.length]; return (y1 > y) !== (y2 > y) && x < x1 + ((y - y1) * (x2 - x1)) / (y2 - y1) ? !acc : acc; }, false);
+    const edgeDistance = ([x, y]) => Math.min(...ring.map(([x1, y1], i) => { const [x2, y2] = ring[(i + 1) % ring.length]; const t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2 || 1))); return Math.hypot(x - x1 - t * (x2 - x1), y - y1 - t * (y2 - y1)); }));
+    let best = ring[0], bestDistance = -1;
+    for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) {
+      const point = [Math.min(...xs) + ((Math.max(...xs) - Math.min(...xs)) * i) / 20, Math.min(...ys) + ((Math.max(...ys) - Math.min(...ys)) * j) / 20];
+      if (inside(point)) { const distance = edgeDistance(point); if (distance > bestDistance) { best = point; bestDistance = distance; } }
+    }
+    return best;
+  };
+  map.addSource("ts-points", { type: "geojson", data: { type: "FeatureCollection", features: zones.features.map((f) => ({ type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: labelPoint(f.geometry.type === "MultiPolygon" ? f.geometry.coordinates[0][0] : f.geometry.coordinates[0]) } })) } });
   map.addLayer({ id: "ts-fill", type: "fill", source: "ts", layout: { visibility: "none" }, paint: { "fill-color": pctColor, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], 0.2, 0.1] } }, map.getLayer("rail") ? "rail" : undefined);
   map.addLayer({ id: "ts-line", type: "line", source: "ts", layout: { visibility: "none" }, paint: { "line-color": pctColor, "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3, 1] } });
   map.addLayer({ id: "speed", type: "line", source: "speed", filter: ["!=", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "round" }, paint: { "line-width": metres(3.5), "line-opacity": 0.85 } }, map.getLayer("road-label") ? "road-label" : undefined);
   map.addLayer({ id: "speed-decided", type: "line", source: "speed", filter: ["==", ["get", "state"], "besluttet"], layout: { visibility: "none", "line-cap": "butt" }, paint: { "line-width": metres(3.5), "line-opacity": 0.9, "line-dasharray": [1.5, 1] } }, map.getLayer("road-label") ? "road-label" : undefined);
-  if (!LOCAL) map.addLayer({ id: "ts-label", type: "symbol", source: "ts", maxzoom: 15, layout: { visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } });
+  if (!LOCAL) map.addLayer({ id: "speed-label", type: "symbol", source: "speed-points", minzoom: 12, layout: { visibility: "none", "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 12, 11, 16, 14] }, paint: { "text-halo-width": 2.5 } });
+  if (!LOCAL) map.addLayer({ id: "ts-label", type: "symbol", source: "ts-points", maxzoom: 15, layout: { visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": INK, "text-halo-color": "#fff", "text-halo-width": 2 } });
   map.addLayer({ id: "fog", type: "fill", source: "fog", paint: { "fill-color": "#fff", "fill-opacity": 0.72 } });
   map.addLayer({ id: "fog-hatch", type: "fill", source: "fog", paint: { "fill-pattern": `fog-hatch-${theme}` } });
   map.addLayer({ id: "reviewed-edge", type: "line", source: "reviewed", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [4, 3] } });
@@ -607,6 +637,8 @@ function start(reviews, politik, areas, speedPlan) {
     detail.scrollTop = 0;
   };
   const select = document.getElementById("mode");
+  let placeLabelFilter;
+  let roadLabelMinzoom;
   const setMode = (mode) => {
     const bike = mode === "cykel", skole = mode === "skoletrafik";
     document.getElementById("panel-skoletrafik").hidden = !skole;
@@ -620,7 +652,15 @@ function start(reviews, politik, areas, speedPlan) {
     document.getElementById("panel-ambition").hidden = !amb || bike || skole;
     document.getElementById("detail").hidden = true;
     for (const id of ["pins", "pins-decided", "pins-bubble", "pins-label", "pins-flag"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb ? "none" : "visible"));
-    for (const id of ["speed", "speed-decided", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb && !bike && !skole ? "visible" : "none"));
+    onLayer("place-label", (id) => {
+      placeLabelFilter ??= map.getFilter(id) ?? true;
+      map.setFilter(id, amb && !bike && !skole ? ["all", placeLabelFilter, ["!", ["in", ["get", "name"], ["literal", zones.features.map((f) => f.properties.name)]]]] : placeLabelFilter === true ? null : placeLabelFilter);
+    });
+    onLayer("road-label", (id) => {
+      roadLabelMinzoom ??= map.getLayer(id).minzoom ?? 0;
+      map.setLayerZoomRange(id, amb && !bike && !skole ? 15 : roadLabelMinzoom, 24);
+    });
+    for (const id of ["speed", "speed-decided", "speed-label", "ts-fill", "ts-line", "ts-label"]) onLayer(id, () => map.setLayoutProperty(id, "visibility", amb && !bike && !skole ? "visible" : "none"));
     map.getSource("fog").setData(fogFor(amb ? speedAreas : areas));
     map.getSource("reviewed").setData(amb ? speedAreas : areas);
     if (amb && !bike && !skole) { renderAmbition(speedPlan, politik, showRoad, selectedArea); renderAreas(); }
